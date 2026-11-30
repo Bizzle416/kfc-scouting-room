@@ -211,6 +211,17 @@ async function main() {
   const espnMPs = [...new Set((L.schedule || []).map((m) => m.matchupPeriodId))].length, regWeeks = REFW.filter((w) => w.w <= 18).length;
   status.checks.matchupPeriods = { espn: espnMPs, siteRegularSeason: regWeeks };
   if (espnMPs && espnMPs < regWeeks) status.warnings.push(`ESPN has ${espnMPs} matchup periods but the site has ${regWeeks} regular-season weeks — check week boundaries.`);
+  // Compare each week's actual days with ESPN's own matchup-period → scoring-period map (a count match alone missed a 14-day week 7).
+  const espnMPmap = L.settings?.scheduleSettings?.matchupPeriods || {};
+  const weekMismatches = [];
+  for (const [mp, sps] of Object.entries(espnMPmap)) {
+    if (+mp > 18 || !Array.isArray(sps) || !sps.length) continue;
+    const site = mpDays(mp), espnRange = `${spDate(Math.min(...sps))}–${spDate(Math.max(...sps))}`;
+    const siteRange = site.length ? `${spDate(site[0])}–${spDate(site[site.length - 1])}` : "missing";
+    if (site.length !== sps.length || site[0] !== Math.min(...sps)) weekMismatches.push(`week ${mp}: site ${siteRange}, ESPN ${espnRange}`);
+  }
+  status.checks.weekBoundaries = Object.keys(espnMPmap).length ? (weekMismatches.length ? weekMismatches : "match ESPN") : "ESPN gave no matchup-period map";
+  if (weekMismatches.length) status.warnings.push(`Week dates differ from ESPN — fix REF.weeks in index.html: ${weekMismatches.join("; ")}`);
   // cross-check our lineup sums against ESPN's own matchup scoreboard
   const espnScore = {};
   for (const m of sched) for (const side of ["home", "away"]) {
