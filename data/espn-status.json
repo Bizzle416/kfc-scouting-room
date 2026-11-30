@@ -1,6 +1,6 @@
 {
  "ok": true,
- "at": "2026-11-30T10:49:26.562Z",
+ "at": "2026-11-30T20:14:45.081Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
@@ -39,11 +39,15 @@
    ],
    "today": "2026-11-30"
   },
-  "poolStats": 382,
+  "poolStats": 381,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 111,
+   "flagged": 120,
    "sample": [
+    [
+     "jamal murray",
+     "DAY_TO_DAY"
+    ],
     [
      "josh giddey",
      "DAY_TO_DAY"
@@ -82,25 +86,24 @@
     ],
     [
      "lamelo ball",
-     "OUT"
+     "DAY_TO_DAY"
     ],
     [
      "jaylen brown",
      "DAY_TO_DAY"
-    ],
-    [
-     "rj barrett",
-     "OUT"
     ]
    ]
   },
-  "trades": 6,
+  "trades": 7,
   "rosterChanges": {
    "added": [],
-   "moved": [],
+   "moved": [
+    "Tyler Herro: Bizzle → Danna ($4)",
+    "Walker Kessler: Danna → Bizzle ($16)"
+   ],
    "dropped": []
   },
-  "espnPlayers": 469,
+  "espnPlayers": 468,
   "liveWeek": {
    "espn": 7,
    "site": 7
@@ -226,7 +229,7 @@
     "pts": 0
    }
   },
-  "scoreboardCompared": true,
+  "scoreboardCompared": false,
   "scoreboardLagging": false,
   "results": [
    "wk 1: Slav 7-2-0 Mamba (espn), Bizzle 2-6-1 Danna (espn)",
