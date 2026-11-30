@@ -1,6 +1,7 @@
 // ESPN Fantasy -> data/league.json
 // Reads the league straight from ESPN (lineups, rosters, stats, both matchups) and keeps the
-// workbook-only fields (salaries, dead cap, keeper rules, NBA schedule) from the current league.json.
+// workbook-only fields (salaries, dead cap, keeper rules) from the current league.json; the NBA schedule is
+// refreshed from ESPN Fantasy on every run.
 // Always writes data/espn-status.json so a run can be checked without reading Action logs.
 // Never prints or writes the cookies.
 import fs from "node:fs";
@@ -46,6 +47,42 @@ const isFinal = (iso) => FINAL.get(iso) ?? timeFinal(iso);
 const status = { ok: false, at: new Date().toISOString(), league: LEAGUE_ID, season: SEASON, steps: [], warnings: [], checks: {} };
 const statusPath = path.join(ROOT, "data", "espn-status.json");
 const step = (s) => status.steps.push(s);
+
+// NBA schedule from ESPN Fantasy's own pro-team schedule (the games ESPN's app counts), keyed by scoring period.
+const NBA_ABBR = { UTAH: "UTA", WSH: "WAS", PHX: "PHO", NOP: "NO", NYK: "NY", GSW: "GS", SAS: "SA" };
+const SITE_TEAMS = new Set(["ATL", "BKN", "BOS", "CHA", "CHI", "CLE", "DAL", "DEN", "DET", "GS", "HOU", "IND", "LAC", "LAL", "MEM", "MIA", "MIL", "MIN", "NO", "NY", "OKC", "ORL", "PHI", "PHO", "POR", "SA", "SAC", "TOR", "UTA", "WAS"]);
+// Replaces every date from `from` on with ESPN's games for it; earlier (final) dates are left alone.
+// Games ESPN hasn't assigned teams to yet (e.g. NBA Cup knockouts) aren't listed, so those days stay short until it does.
+async function refreshSched(prevSched, from, report) {
+  const sched = { ...prevSched };
+  try {
+    const url = `${process.env.ESPN_BASE || "https://lm-api-reads.fantasy.espn.com"}/apis/v3/games/fba/seasons/${SEASON}?view=proTeamSchedules_wl`;
+    const headers = { Accept: "application/json", "User-Agent": "fantasy-analytics-sync" };
+    if (S2 && SWID) headers.Cookie = `espn_s2=${S2}; SWID=${SWID}`;
+    const r = await fetch(url, { headers });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const pro = (await r.json()).settings?.proTeams || [];
+    const byDate = {}, unknown = new Set();
+    for (const t of pro) {
+      if (!t.id) continue; // id 0 = free agents
+      const raw = String(t.abbrev || "").toUpperCase(), ab = NBA_ABBR[raw] || raw;
+      if (!SITE_TEAMS.has(ab)) { unknown.add(raw); continue; }
+      for (const [sp, games] of Object.entries(t.proGamesByScoringPeriod || {})) if (games?.length) (byDate[spDate(+sp)] ||= new Set()).add(ab);
+    }
+    if (Object.keys(byDate).length < 100) throw new Error(`ESPN returned games for only ${Object.keys(byDate).length} dates`);
+    if (unknown.size) status.warnings.push(`NBA schedule: unrecognised team codes ${[...unknown].join(", ")} — add them to NBA_ABBR in espn/sync.mjs.`);
+    const changed = [], last = Object.keys(byDate).sort().pop();
+    for (let d = from; d <= last; d = addDays(d, 1)) {
+      const now = [...(byDate[d] || [])].sort(), before = sched[d] || [];
+      const plus = now.filter((t) => !before.includes(t)), minus = before.filter((t) => !now.includes(t));
+      if ((plus.length || minus.length) && d <= report) changed.push(`${d}: ${before.length / 2}→${now.length / 2} games${plus.length ? ` +${plus.join(",")}` : ""}${minus.length ? ` −${minus.join(",")}` : ""}`);
+      if (now.length) sched[d] = now; else delete sched[d];
+    }
+    status.checks.nbaSchedule = { refreshedFrom: from, through: last, changedNext3Weeks: changed };
+    if (changed.length) step(`NBA schedule updated: ${changed.join("; ")}`);
+  } catch (e) { status.warnings.push(`Couldn't refresh the NBA schedule, kept the previous one: ${e.message}`); }
+  return sched;
+}
 
 async function get(params, extra = {}) {
   const url = `${process.env.ESPN_BASE || "https://lm-api-reads.fantasy.espn.com"}/apis/v3/games/fba/seasons/${SEASON}/segments/0/leagues/${LEAGUE_ID}?${params}`;
@@ -267,8 +304,13 @@ async function main() {
   const fixtures = (L.schedule || []).map((m) => ({ week: m.matchupPeriodId, home: idToKey[m.home?.teamId], away: idToKey[m.away?.teamId] })).filter((f) => f.week && f.home && f.away).sort((x, y) => x.week - y.week);
   status.checks.fixtures = fixtures.length;
 
+  // ----- NBA schedule: refresh every remaining date from ESPN Fantasy's pro-team schedule -----
+  // The schedule used to be carried forward unchanged, so games the NBA adds later (NBA Cup knockout
+  // games and the makeup games around them, postponements) never reached the site.
+  const nbaSched = await refreshSched(prev.sched || {}, spDate(curSP), addDays(spDate(curSP), 21));
+
   // ----- write -----
-  const out = { ...prev, espn, injuries: poolN >= 200 ? injuries : { ...(prev.injuries || {}), ...injuries }, injuriesAt: new Date().toISOString(), dead, dropped, trades, season, history, me: ME, logPair: [ME, opp], logWeek: liveMP, teams,
+  const out = { ...prev, sched: nbaSched, espn, injuries: poolN >= 200 ? injuries : { ...(prev.injuries || {}), ...injuries }, injuriesAt: new Date().toISOString(), dead, dropped, trades, season, history, me: ME, logPair: [ME, opp], logWeek: liveMP, teams,
     days: allDays, results, fixtures, updatedAt: new Date().toISOString(), source: { file: "ESPN Fantasy (auto-sync)", at: new Date().toISOString(), espn: true } };
   out.matchup = { ...(prev.matchup || {}), home: ME, away: opp, week: liveMP, from: fromD, avail: 1, current };
   if (fromD > spDate(mpDays(liveMP).slice(-1)[0] || curSP)) out.matchup.from = null;
