@@ -1,12 +1,12 @@
 {
  "ok": true,
- "at": "2026-11-30T20:14:45.081Z",
+ "at": "2026-12-02T04:29:04.467Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
   "league read",
-  "rosters read for scoring period 43",
-  "daily lineups read: 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-29",
+  "rosters read for scoring period 44",
+  "daily lineups read: 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-29, 2026-11-30",
   "league.json written"
  ],
  "warnings": [
@@ -14,20 +14,20 @@
  ],
  "checks": {
   "teamNames": {
-   "Mamba": "Mornington Moose",
-   "Danna": "Nilumbik Nets",
+   "Mamba": "Los Nets",
+   "Danna": "Nilumbik Malakas",
    "Bizzle": "Bizzle Analytics",
    "Slav": "Klaw Patrol"
   },
   "espnTeams": [
-   "1:Mornington Moose ",
-   "2:Nilumbik Nets",
+   "1:Los Nets",
+   "2:Nilumbik Malakas",
    "3:Bizzle Analytics",
    "4:Klaw Patrol"
   ],
   "period": {
-   "currentScoringPeriod": 42,
-   "latestScoringPeriod": 42,
+   "currentScoringPeriod": 43,
+   "latestScoringPeriod": 43,
    "currentMatchupPeriod": 7,
    "mp1": [
     1,
@@ -37,19 +37,15 @@
     5,
     6
    ],
-   "today": "2026-11-30"
+   "today": "2026-12-01"
   },
-  "poolStats": 381,
+  "poolStats": 382,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 120,
+   "flagged": 115,
    "sample": [
     [
-     "jamal murray",
-     "DAY_TO_DAY"
-    ],
-    [
-     "josh giddey",
+     "scottie barnes",
      "DAY_TO_DAY"
     ],
     [
@@ -57,20 +53,8 @@
      "OUT"
     ],
     [
-     "deni avdija",
-     "DAY_TO_DAY"
-    ],
-    [
      "lauri markkanen",
      "OUT"
-    ],
-    [
-     "joel embiid",
-     "DAY_TO_DAY"
-    ],
-    [
-     "lebron james",
-     "DAY_TO_DAY"
     ],
     [
      "jaren jackson jr",
@@ -81,36 +65,54 @@
      "OUT"
     ],
     [
+     "stephon castle",
+     "OUT"
+    ],
+    [
      "cade cunningham",
      "OUT"
     ],
     [
      "lamelo ball",
-     "DAY_TO_DAY"
+     "OUT"
     ],
     [
      "jaylen brown",
-     "DAY_TO_DAY"
+     "OUT"
+    ],
+    [
+     "rj barrett",
+     "OUT"
+    ],
+    [
+     "james harden",
+     "OUT"
+    ],
+    [
+     "anthony edwards",
+     "OUT"
     ]
    ]
   },
   "trades": 7,
   "rosterChanges": {
-   "added": [],
-   "moved": [
-    "Tyler Herro: Bizzle → Danna ($4)",
-    "Walker Kessler: Danna → Bizzle ($16)"
+   "added": [
+    "Danna: Jusuf Nurkic ($5 FA)"
    ],
-   "dropped": []
+   "moved": [],
+   "dropped": [
+    "Danna: Jonathan Kuminga ($1 dead)"
+   ]
   },
-  "espnPlayers": 468,
+  "espnPlayers": 469,
   "liveWeek": {
    "espn": 7,
    "site": 7
   },
   "finalBy": {
-   "2026-11-30": "not yet",
+   "2026-11-30": "clock",
    "2026-12-01": "not yet",
+   "2026-12-02": "not yet",
    "2026-11-23": "clock",
    "2026-11-24": "clock",
    "2026-11-25": "clock",
@@ -119,114 +121,116 @@
    "2026-11-28": "clock",
    "2026-11-29": "clock"
   },
-  "finalDays": [],
+  "finalDays": [
+   "2026-11-30"
+  ],
   "matchupPeriods": {
    "espn": 18,
    "siteRegularSeason": 18
   },
   "weekBoundaries": {
-   "today": "2026-11-30",
+   "today": "2026-12-01",
    "espnMatchupPeriod": 7,
    "siteWeek": 7
   },
   "liveTotals": {
    "Bizzle": {
-    "fgm": 0,
-    "fga": 0,
-    "ftm": 0,
-    "fta": 0,
-    "tpm": 0,
-    "reb": 0,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0,
-    "to": 0,
-    "pts": 0
+    "fgm": 53,
+    "fga": 112,
+    "ftm": 26,
+    "fta": 32,
+    "tpm": 15,
+    "reb": 52,
+    "ast": 40,
+    "stl": 9,
+    "blk": 10,
+    "to": 14,
+    "pts": 147
    },
    "Danna": {
-    "fgm": 0,
-    "fga": 0,
-    "ftm": 0,
-    "fta": 0,
-    "tpm": 0,
-    "reb": 0,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0,
-    "to": 0,
-    "pts": 0
+    "fgm": 62,
+    "fga": 123,
+    "ftm": 30,
+    "fta": 34,
+    "tpm": 15,
+    "reb": 55,
+    "ast": 36,
+    "stl": 10,
+    "blk": 1,
+    "to": 22,
+    "pts": 169
    },
    "Mamba": {
-    "fgm": 0,
-    "fga": 0,
-    "ftm": 0,
-    "fta": 0,
-    "tpm": 0,
-    "reb": 0,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0,
-    "to": 0,
-    "pts": 0
+    "fgm": 42,
+    "fga": 93,
+    "ftm": 16,
+    "fta": 20,
+    "tpm": 12,
+    "reb": 25,
+    "ast": 30,
+    "stl": 5,
+    "blk": 3,
+    "to": 13,
+    "pts": 112
    },
    "Slav": {
-    "fgm": 0,
-    "fga": 0,
-    "ftm": 0,
-    "fta": 0,
-    "tpm": 0,
-    "reb": 0,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0,
-    "to": 0,
-    "pts": 0
+    "fgm": 36,
+    "fga": 58,
+    "ftm": 14,
+    "fta": 20,
+    "tpm": 11,
+    "reb": 23,
+    "ast": 26,
+    "stl": 9,
+    "blk": 1,
+    "to": 14,
+    "pts": 97
    }
   },
   "espnScoreboard": {
    "Slav": {
-    "fgp": 0,
-    "ftp": 0,
-    "tpm": 0,
-    "reb": 0,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0,
-    "to": 0,
-    "pts": 0
+    "fgp": 0.62068966,
+    "ftp": 0.7,
+    "tpm": 11,
+    "reb": 23,
+    "ast": 26,
+    "stl": 9,
+    "blk": 1,
+    "to": 14,
+    "pts": 97
    },
    "Mamba": {
-    "fgp": 0,
-    "ftp": 0,
-    "tpm": 0,
-    "reb": 0,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0,
-    "to": 0,
-    "pts": 0
+    "fgp": 0.4516129,
+    "ftp": 0.8,
+    "tpm": 12,
+    "reb": 25,
+    "ast": 30,
+    "stl": 5,
+    "blk": 3,
+    "to": 13,
+    "pts": 112
    },
    "Bizzle": {
-    "fgp": 0,
-    "ftp": 0,
-    "tpm": 0,
-    "reb": 0,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0,
-    "to": 0,
-    "pts": 0
+    "fgp": 0.47321429,
+    "ftp": 0.8125,
+    "tpm": 15,
+    "reb": 52,
+    "ast": 40,
+    "stl": 9,
+    "blk": 10,
+    "to": 14,
+    "pts": 147
    },
    "Danna": {
-    "fgp": 0,
-    "ftp": 0,
-    "tpm": 0,
-    "reb": 0,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0,
-    "to": 0,
-    "pts": 0
+    "fgp": 0.50406504,
+    "ftp": 0.88235294,
+    "tpm": 15,
+    "reb": 55,
+    "ast": 36,
+    "stl": 10,
+    "blk": 1,
+    "to": 22,
+    "pts": 169
    }
   },
   "scoreboardCompared": false,
@@ -241,7 +245,7 @@
   ],
   "fixtures": 36,
   "nbaSchedule": {
-   "refreshedFrom": "2026-11-30",
+   "refreshedFrom": "2026-12-01",
    "through": "2027-04-11",
    "changedNext3Weeks": []
   },
@@ -255,6 +259,6 @@
     "Danna"
    ]
   ],
-  "from": "2026-11-30"
+  "from": "2026-12-01"
  }
 }
