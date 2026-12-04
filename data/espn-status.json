@@ -1,12 +1,12 @@
 {
  "ok": true,
- "at": "2026-12-03T09:02:40.401Z",
+ "at": "2026-12-04T06:58:07.876Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
   "league read",
   "rosters read for scoring period 46",
-  "daily lineups read: 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-29, 2026-11-30, 2026-12-01, 2026-12-02",
+  "daily lineups read: 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-29, 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03",
   "league.json written"
  ],
  "warnings": [
@@ -14,13 +14,13 @@
  ],
  "checks": {
   "teamNames": {
-   "Mamba": "Los Nets",
+   "Mamba": "Mornington Chiefs",
    "Danna": "Nilumbik Nets",
    "Bizzle": "Bizzle Analytics",
    "Slav": "Klaw Patrol"
   },
   "espnTeams": [
-   "1:Los Nets",
+   "1:Mornington Chiefs",
    "2:Nilumbik Nets",
    "3:Bizzle Analytics",
    "4:Klaw Patrol"
@@ -39,10 +39,10 @@
    ],
    "today": "2026-12-03"
   },
-  "poolStats": 385,
+  "poolStats": 384,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 120,
+   "flagged": 113,
    "sample": [
     [
      "scottie barnes",
@@ -61,24 +61,12 @@
      "OUT"
     ],
     [
-     "joel embiid",
-     "DAY_TO_DAY"
-    ],
-    [
-     "lebron james",
-     "DAY_TO_DAY"
-    ],
-    [
      "jaren jackson jr",
      "OUT"
     ],
     [
      "evan mobley",
      "OUT"
-    ],
-    [
-     "stephon castle",
-     "DAY_TO_DAY"
     ],
     [
      "cade cunningham",
@@ -91,6 +79,18 @@
     [
      "jaylen brown",
      "OUT"
+    ],
+    [
+     "brandon ingram",
+     "DAY_TO_DAY"
+    ],
+    [
+     "rj barrett",
+     "OUT"
+    ],
+    [
+     "anthony edwards",
+     "OUT"
     ]
    ]
   },
@@ -100,7 +100,7 @@
    "moved": [],
    "dropped": []
   },
-  "espnPlayers": 472,
+  "espnPlayers": 471,
   "liveWeek": {
    "espn": 7,
    "site": 7
@@ -109,7 +109,7 @@
    "2026-11-30": "clock",
    "2026-12-01": "clock",
    "2026-12-02": "clock",
-   "2026-12-03": "not yet",
+   "2026-12-03": "scoreboard",
    "2026-12-04": "not yet",
    "2026-11-23": "clock",
    "2026-11-24": "clock",
@@ -122,7 +122,8 @@
   "finalDays": [
    "2026-11-30",
    "2026-12-01",
-   "2026-12-02"
+   "2026-12-02",
+   "2026-12-03"
   ],
   "matchupPeriods": {
    "espn": 18,
@@ -135,56 +136,56 @@
   },
   "liveTotals": {
    "Bizzle": {
-    "fgm": 172,
-    "fga": 379,
-    "ftm": 97,
-    "fta": 124,
-    "tpm": 46,
-    "reb": 180,
-    "ast": 120,
-    "stl": 29,
-    "blk": 24,
-    "to": 58,
-    "pts": 487
+    "fgm": 200,
+    "fga": 436,
+    "ftm": 108,
+    "fta": 139,
+    "tpm": 49,
+    "reb": 216,
+    "ast": 132,
+    "stl": 33,
+    "blk": 33,
+    "to": 65,
+    "pts": 557
    },
    "Danna": {
-    "fgm": 185,
-    "fga": 394,
-    "ftm": 100,
-    "fta": 123,
-    "tpm": 45,
-    "reb": 164,
-    "ast": 138,
-    "stl": 33,
-    "blk": 12,
-    "to": 67,
-    "pts": 515
+    "fgm": 222,
+    "fga": 462,
+    "ftm": 119,
+    "fta": 152,
+    "tpm": 53,
+    "reb": 205,
+    "ast": 168,
+    "stl": 37,
+    "blk": 17,
+    "to": 86,
+    "pts": 616
    },
    "Mamba": {
-    "fgm": 169,
-    "fga": 358,
-    "ftm": 64,
-    "fta": 86,
-    "tpm": 44,
-    "reb": 122,
-    "ast": 121,
-    "stl": 25,
-    "blk": 13,
-    "to": 60,
-    "pts": 446
+    "fgm": 199,
+    "fga": 416,
+    "ftm": 82,
+    "fta": 113,
+    "tpm": 56,
+    "reb": 156,
+    "ast": 152,
+    "stl": 26,
+    "blk": 16,
+    "to": 73,
+    "pts": 536
    },
    "Slav": {
-    "fgm": 177,
-    "fga": 340,
-    "ftm": 74,
-    "fta": 93,
-    "tpm": 45,
-    "reb": 123,
-    "ast": 116,
-    "stl": 28,
-    "blk": 14,
-    "to": 43,
-    "pts": 473
+    "fgm": 190,
+    "fga": 370,
+    "ftm": 77,
+    "fta": 96,
+    "tpm": 50,
+    "reb": 131,
+    "ast": 130,
+    "stl": 31,
+    "blk": 15,
+    "to": 46,
+    "pts": 507
    }
   },
   "espnScoreboard": {
@@ -234,7 +235,7 @@
    }
   },
   "scoreboardCompared": true,
-  "scoreboardLagging": false,
+  "scoreboardLagging": true,
   "results": [
    "wk 1: Slav 7-2-0 Mamba (espn), Bizzle 2-6-1 Danna (espn)",
    "wk 2: Mamba 7-2-0 Danna (espn), Bizzle 3-6-0 Slav (espn)",
@@ -259,6 +260,6 @@
     "Danna"
    ]
   ],
-  "from": "2026-12-03"
+  "from": "2026-12-04"
  }
 }
