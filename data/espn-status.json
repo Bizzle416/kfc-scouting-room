@@ -1,12 +1,12 @@
 {
  "ok": true,
- "at": "2026-12-04T15:57:53.787Z",
+ "at": "2026-12-05T16:22:22.966Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
   "league read",
-  "rosters read for scoring period 47",
-  "daily lineups read: 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-29, 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03",
+  "rosters read for scoring period 48",
+  "daily lineups read: 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-29, 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04",
   "league.json written"
  ],
  "warnings": [
@@ -26,8 +26,8 @@
    "4:Klaw Patrol"
   ],
   "period": {
-   "currentScoringPeriod": 46,
-   "latestScoringPeriod": 46,
+   "currentScoringPeriod": 47,
+   "latestScoringPeriod": 47,
    "currentMatchupPeriod": 7,
    "mp1": [
     1,
@@ -37,12 +37,12 @@
     5,
     6
    ],
-   "today": "2026-12-04"
+   "today": "2026-12-05"
   },
   "poolStats": 384,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 112,
+   "flagged": 111,
    "sample": [
     [
      "scottie barnes",
@@ -110,8 +110,9 @@
    "2026-12-01": "clock",
    "2026-12-02": "clock",
    "2026-12-03": "clock",
-   "2026-12-04": "not yet",
+   "2026-12-04": "clock",
    "2026-12-05": "not yet",
+   "2026-12-06": "not yet",
    "2026-11-23": "clock",
    "2026-11-24": "clock",
    "2026-11-25": "clock",
@@ -124,115 +125,116 @@
    "2026-11-30",
    "2026-12-01",
    "2026-12-02",
-   "2026-12-03"
+   "2026-12-03",
+   "2026-12-04"
   ],
   "matchupPeriods": {
    "espn": 18,
    "siteRegularSeason": 18
   },
   "weekBoundaries": {
-   "today": "2026-12-04",
+   "today": "2026-12-05",
    "espnMatchupPeriod": 7,
    "siteWeek": 7
   },
   "liveTotals": {
    "Bizzle": {
-    "fgm": 200,
-    "fga": 435,
-    "ftm": 108,
-    "fta": 139,
-    "tpm": 49,
-    "reb": 215,
-    "ast": 132,
+    "fgm": 232,
+    "fga": 498,
+    "ftm": 122,
+    "fta": 154,
+    "tpm": 55,
+    "reb": 231,
+    "ast": 150,
     "stl": 33,
-    "blk": 33,
-    "to": 65,
-    "pts": 557
+    "blk": 34,
+    "to": 71,
+    "pts": 641
    },
    "Danna": {
-    "fgm": 222,
-    "fga": 462,
-    "ftm": 119,
-    "fta": 152,
-    "tpm": 53,
-    "reb": 205,
-    "ast": 168,
+    "fgm": 235,
+    "fga": 492,
+    "ftm": 125,
+    "fta": 158,
+    "tpm": 58,
+    "reb": 212,
+    "ast": 178,
     "stl": 37,
-    "blk": 17,
-    "to": 86,
-    "pts": 616
+    "blk": 18,
+    "to": 88,
+    "pts": 653
    },
    "Mamba": {
-    "fgm": 199,
-    "fga": 416,
-    "ftm": 82,
-    "fta": 113,
-    "tpm": 56,
-    "reb": 156,
-    "ast": 152,
-    "stl": 26,
-    "blk": 16,
-    "to": 73,
-    "pts": 536
+    "fgm": 232,
+    "fga": 479,
+    "ftm": 105,
+    "fta": 142,
+    "tpm": 66,
+    "reb": 189,
+    "ast": 177,
+    "stl": 32,
+    "blk": 21,
+    "to": 85,
+    "pts": 635
    },
    "Slav": {
-    "fgm": 190,
-    "fga": 370,
-    "ftm": 77,
-    "fta": 96,
-    "tpm": 50,
-    "reb": 131,
-    "ast": 130,
-    "stl": 31,
-    "blk": 15,
-    "to": 46,
-    "pts": 507
+    "fgm": 216,
+    "fga": 422,
+    "ftm": 93,
+    "fta": 114,
+    "tpm": 54,
+    "reb": 150,
+    "ast": 139,
+    "stl": 35,
+    "blk": 17,
+    "to": 51,
+    "pts": 579
    }
   },
   "espnScoreboard": {
    "Slav": {
-    "fgp": 0.51351351,
-    "ftp": 0.80208333,
-    "tpm": 50,
-    "reb": 131,
-    "ast": 130,
-    "stl": 31,
-    "blk": 15,
-    "to": 46,
-    "pts": 507
+    "fgp": 0.51184834,
+    "ftp": 0.81578947,
+    "tpm": 54,
+    "reb": 150,
+    "ast": 139,
+    "stl": 35,
+    "blk": 17,
+    "to": 51,
+    "pts": 579
    },
    "Mamba": {
-    "fgp": 0.47836538,
-    "ftp": 0.72566372,
-    "tpm": 56,
-    "reb": 156,
-    "ast": 152,
-    "stl": 26,
-    "blk": 16,
-    "to": 73,
-    "pts": 536
+    "fgp": 0.48434238,
+    "ftp": 0.73943662,
+    "tpm": 66,
+    "reb": 189,
+    "ast": 177,
+    "stl": 32,
+    "blk": 21,
+    "to": 85,
+    "pts": 635
    },
    "Bizzle": {
-    "fgp": 0.45977011,
-    "ftp": 0.77697842,
-    "tpm": 49,
-    "reb": 215,
-    "ast": 132,
+    "fgp": 0.46586345,
+    "ftp": 0.79220779,
+    "tpm": 55,
+    "reb": 231,
+    "ast": 150,
     "stl": 33,
-    "blk": 33,
-    "to": 65,
-    "pts": 557
+    "blk": 34,
+    "to": 71,
+    "pts": 641
    },
    "Danna": {
-    "fgp": 0.48051948,
-    "ftp": 0.78289474,
-    "tpm": 53,
-    "reb": 205,
-    "ast": 168,
+    "fgp": 0.47764228,
+    "ftp": 0.79113924,
+    "tpm": 58,
+    "reb": 212,
+    "ast": 178,
     "stl": 37,
-    "blk": 17,
-    "to": 86,
-    "pts": 616
+    "blk": 18,
+    "to": 88,
+    "pts": 653
    }
   },
   "scoreboardCompared": false,
@@ -247,7 +249,7 @@
   ],
   "fixtures": 36,
   "nbaSchedule": {
-   "refreshedFrom": "2026-12-04",
+   "refreshedFrom": "2026-12-05",
    "through": "2027-04-11",
    "changedNext3Weeks": []
   },
@@ -261,6 +263,6 @@
     "Danna"
    ]
   ],
-  "from": "2026-12-04"
+  "from": "2026-12-05"
  }
 }
