@@ -1,6 +1,6 @@
 {
  "ok": true,
- "at": "2026-12-05T16:22:22.966Z",
+ "at": "2026-12-06T00:32:29.461Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
@@ -42,12 +42,8 @@
   "poolStats": 384,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 111,
+   "flagged": 108,
    "sample": [
-    [
-     "scottie barnes",
-     "DAY_TO_DAY"
-    ],
     [
      "caleb wilson",
      "OUT"
@@ -90,6 +86,10 @@
     ],
     [
      "anthony edwards",
+     "OUT"
+    ],
+    [
+     "cameron boozer",
      "OUT"
     ]
    ]
