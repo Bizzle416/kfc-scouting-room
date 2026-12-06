@@ -1,12 +1,13 @@
 {
  "ok": true,
- "at": "2026-12-06T00:32:29.461Z",
+ "at": "2026-12-06T16:22:55.637Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
   "league read",
-  "rosters read for scoring period 48",
-  "daily lineups read: 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-29, 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04",
+  "rosters read for scoring period 49",
+  "daily lineups read: 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-29, 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-05",
+  "NBA schedule updated: 2026-12-08: 0→2 games +ATL,BOS,MEM,SA; 2026-12-10: 11→13 games +DAL,DET,PHI,POR",
   "league.json written"
  ],
  "warnings": [
@@ -26,8 +27,8 @@
    "4:Klaw Patrol"
   ],
   "period": {
-   "currentScoringPeriod": 47,
-   "latestScoringPeriod": 47,
+   "currentScoringPeriod": 48,
+   "latestScoringPeriod": 48,
    "currentMatchupPeriod": 7,
    "mp1": [
     1,
@@ -37,20 +38,16 @@
     5,
     6
    ],
-   "today": "2026-12-05"
+   "today": "2026-12-06"
   },
   "poolStats": 384,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 108,
+   "flagged": 106,
    "sample": [
     [
      "caleb wilson",
      "OUT"
-    ],
-    [
-     "darius garland",
-     "DAY_TO_DAY"
     ],
     [
      "lauri markkanen",
@@ -77,10 +74,6 @@
      "OUT"
     ],
     [
-     "brandon ingram",
-     "DAY_TO_DAY"
-    ],
-    [
      "rj barrett",
      "OUT"
     ],
@@ -91,6 +84,14 @@
     [
      "cameron boozer",
      "OUT"
+    ],
+    [
+     "paolo banchero",
+     "OUT"
+    ],
+    [
+     "og anunoby",
+     "DAY_TO_DAY"
     ]
    ]
   },
@@ -111,7 +112,7 @@
    "2026-12-02": "clock",
    "2026-12-03": "clock",
    "2026-12-04": "clock",
-   "2026-12-05": "not yet",
+   "2026-12-05": "clock",
    "2026-12-06": "not yet",
    "2026-11-23": "clock",
    "2026-11-24": "clock",
@@ -126,115 +127,116 @@
    "2026-12-01",
    "2026-12-02",
    "2026-12-03",
-   "2026-12-04"
+   "2026-12-04",
+   "2026-12-05"
   ],
   "matchupPeriods": {
    "espn": 18,
    "siteRegularSeason": 18
   },
   "weekBoundaries": {
-   "today": "2026-12-05",
+   "today": "2026-12-06",
    "espnMatchupPeriod": 7,
    "siteWeek": 7
   },
   "liveTotals": {
    "Bizzle": {
-    "fgm": 232,
-    "fga": 498,
-    "ftm": 122,
-    "fta": 154,
-    "tpm": 55,
-    "reb": 231,
-    "ast": 150,
-    "stl": 33,
-    "blk": 34,
-    "to": 71,
-    "pts": 641
-   },
-   "Danna": {
-    "fgm": 235,
-    "fga": 492,
+    "fgm": 246,
+    "fga": 527,
     "ftm": 125,
     "fta": 158,
-    "tpm": 58,
-    "reb": 212,
-    "ast": 178,
-    "stl": 37,
-    "blk": 18,
-    "to": 88,
-    "pts": 653
+    "tpm": 60,
+    "reb": 245,
+    "ast": 158,
+    "stl": 34,
+    "blk": 37,
+    "to": 78,
+    "pts": 677
+   },
+   "Danna": {
+    "fgm": 252,
+    "fga": 529,
+    "ftm": 131,
+    "fta": 165,
+    "tpm": 61,
+    "reb": 231,
+    "ast": 186,
+    "stl": 38,
+    "blk": 19,
+    "to": 91,
+    "pts": 696
    },
    "Mamba": {
-    "fgm": 232,
-    "fga": 479,
-    "ftm": 105,
-    "fta": 142,
-    "tpm": 66,
-    "reb": 189,
-    "ast": 177,
-    "stl": 32,
+    "fgm": 241,
+    "fga": 499,
+    "ftm": 106,
+    "fta": 148,
+    "tpm": 70,
+    "reb": 198,
+    "ast": 182,
+    "stl": 33,
     "blk": 21,
-    "to": 85,
-    "pts": 635
+    "to": 87,
+    "pts": 658
    },
    "Slav": {
-    "fgm": 216,
-    "fga": 422,
-    "ftm": 93,
-    "fta": 114,
-    "tpm": 54,
-    "reb": 150,
-    "ast": 139,
-    "stl": 35,
-    "blk": 17,
-    "to": 51,
-    "pts": 579
+    "fgm": 227,
+    "fga": 441,
+    "ftm": 99,
+    "fta": 121,
+    "tpm": 56,
+    "reb": 169,
+    "ast": 157,
+    "stl": 38,
+    "blk": 20,
+    "to": 53,
+    "pts": 609
    }
   },
   "espnScoreboard": {
    "Slav": {
-    "fgp": 0.51184834,
-    "ftp": 0.81578947,
-    "tpm": 54,
-    "reb": 150,
-    "ast": 139,
-    "stl": 35,
-    "blk": 17,
-    "to": 51,
-    "pts": 579
+    "fgp": 0.51473923,
+    "ftp": 0.81818182,
+    "tpm": 56,
+    "reb": 169,
+    "ast": 157,
+    "stl": 38,
+    "blk": 20,
+    "to": 53,
+    "pts": 609
    },
    "Mamba": {
-    "fgp": 0.48434238,
-    "ftp": 0.73943662,
-    "tpm": 66,
-    "reb": 189,
-    "ast": 177,
-    "stl": 32,
+    "fgp": 0.48296593,
+    "ftp": 0.71621622,
+    "tpm": 70,
+    "reb": 198,
+    "ast": 182,
+    "stl": 33,
     "blk": 21,
-    "to": 85,
-    "pts": 635
+    "to": 87,
+    "pts": 658
    },
    "Bizzle": {
-    "fgp": 0.46586345,
-    "ftp": 0.79220779,
-    "tpm": 55,
-    "reb": 231,
-    "ast": 150,
-    "stl": 33,
-    "blk": 34,
-    "to": 71,
-    "pts": 641
+    "fgp": 0.46679317,
+    "ftp": 0.79113924,
+    "tpm": 60,
+    "reb": 245,
+    "ast": 158,
+    "stl": 34,
+    "blk": 37,
+    "to": 78,
+    "pts": 677
    },
    "Danna": {
-    "fgp": 0.47764228,
-    "ftp": 0.79113924,
-    "tpm": 58,
-    "reb": 212,
-    "ast": 178,
-    "stl": 37,
-    "blk": 18,
-    "to": 88,
-    "pts": 653
+    "fgp": 0.47637051,
+    "ftp": 0.79393939,
+    "tpm": 61,
+    "reb": 231,
+    "ast": 186,
+    "stl": 38,
+    "blk": 19,
+    "to": 91,
+    "pts": 696
    }
   },
   "scoreboardCompared": false,
@@ -249,9 +251,12 @@
   ],
   "fixtures": 36,
   "nbaSchedule": {
-   "refreshedFrom": "2026-12-05",
+   "refreshedFrom": "2026-12-06",
    "through": "2027-04-11",
-   "changedNext3Weeks": []
+   "changedNext3Weeks": [
+    "2026-12-08: 0→2 games +ATL,BOS,MEM,SA",
+    "2026-12-10: 11→13 games +DAL,DET,PHI,POR"
+   ]
   },
   "pairs": [
    [
@@ -263,6 +268,6 @@
     "Danna"
    ]
   ],
-  "from": "2026-12-05"
+  "from": "2026-12-06"
  }
 }
