@@ -1,6 +1,6 @@
 {
  "ok": true,
- "at": "2026-12-07T05:59:29.470Z",
+ "at": "2026-12-07T06:56:57.692Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
@@ -9,18 +9,16 @@
   "daily lineups read: 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-05, 2026-12-06",
   "league.json written"
  ],
- "warnings": [
-  "Trade block ping failed: fetch failed"
- ],
+ "warnings": [],
  "checks": {
   "teamNames": {
-   "Mamba": "Mornington Chiefs",
+   "Mamba": "FREE CLAUDE",
    "Danna": "Nilumbik Nets",
    "Bizzle": "Bizzle Analytics",
    "Slav": "Klaw Patrol"
   },
   "espnTeams": [
-   "1:Mornington Chiefs",
+   "1:FREE CLAUDE",
    "2:Nilumbik Nets",
    "3:Bizzle Analytics",
    "4:Klaw Patrol"
@@ -196,6 +194,10 @@
    "refreshedFrom": "2026-12-06",
    "through": "2027-04-11",
    "changedNext3Weeks": []
+  },
+  "pro": {
+   "players": 630,
+   "freeAgentsWithTeam": 543
   },
   "pairs": [
    [
