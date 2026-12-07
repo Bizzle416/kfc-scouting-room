@@ -1,32 +1,32 @@
 {
  "ok": true,
- "at": "2026-12-07T06:56:57.692Z",
+ "at": "2026-12-07T20:46:39.670Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
   "league read",
-  "rosters read for scoring period 49",
+  "rosters read for scoring period 50",
   "daily lineups read: 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-05, 2026-12-06",
   "league.json written"
  ],
  "warnings": [],
  "checks": {
   "teamNames": {
-   "Mamba": "FREE CLAUDE",
+   "Mamba": "Mornington Chiefs",
    "Danna": "Nilumbik Nets",
    "Bizzle": "Bizzle Analytics",
    "Slav": "Klaw Patrol"
   },
   "espnTeams": [
-   "1:FREE CLAUDE",
+   "1:Mornington Chiefs",
    "2:Nilumbik Nets",
    "3:Bizzle Analytics",
    "4:Klaw Patrol"
   ],
   "period": {
-   "currentScoringPeriod": 48,
-   "latestScoringPeriod": 48,
-   "currentMatchupPeriod": 7,
+   "currentScoringPeriod": 49,
+   "latestScoringPeriod": 49,
+   "currentMatchupPeriod": 8,
    "mp1": [
     1,
     2,
@@ -35,13 +35,17 @@
     5,
     6
    ],
-   "today": "2026-12-06"
+   "today": "2026-12-07"
   },
-  "poolStats": 383,
+  "poolStats": 384,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 103,
+   "flagged": 106,
    "sample": [
+    [
+     "jamal murray",
+     "DAY_TO_DAY"
+    ],
     [
      "caleb wilson",
      "OUT"
@@ -85,10 +89,6 @@
     [
      "cameron boozer",
      "OUT"
-    ],
-    [
-     "paolo banchero",
-     "OUT"
     ]
    ]
   },
@@ -98,20 +98,21 @@
    "moved": [],
    "dropped": []
   },
-  "espnPlayers": 470,
+  "espnPlayers": 471,
   "liveWeek": {
-   "espn": 7,
+   "espn": 8,
    "site": 8
   },
   "finalBy": {
+   "2026-12-07": "not yet",
+   "2026-12-08": "not yet",
    "2026-11-30": "clock",
    "2026-12-01": "clock",
    "2026-12-02": "clock",
    "2026-12-03": "clock",
    "2026-12-04": "clock",
    "2026-12-05": "clock",
-   "2026-12-06": "scoreboard",
-   "2026-12-07": "not yet"
+   "2026-12-06": "clock"
   },
   "finalDays": [],
   "matchupPeriods": {
@@ -119,9 +120,9 @@
    "siteRegularSeason": 18
   },
   "weekBoundaries": {
-   "today": "2026-12-06",
-   "espnMatchupPeriod": 7,
-   "siteWeek": 7
+   "today": "2026-12-07",
+   "espnMatchupPeriod": 8,
+   "siteWeek": 8
   },
   "liveTotals": {
    "Bizzle": {
@@ -177,8 +178,53 @@
     "pts": 0
    }
   },
-  "espnScoreboard": {},
-  "scoreboardCompared": true,
+  "espnScoreboard": {
+   "Mamba": {
+    "fgp": 0,
+    "ftp": 0,
+    "tpm": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "to": 0,
+    "pts": 0
+   },
+   "Danna": {
+    "fgp": 0,
+    "ftp": 0,
+    "tpm": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "to": 0,
+    "pts": 0
+   },
+   "Bizzle": {
+    "fgp": 0,
+    "ftp": 0,
+    "tpm": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "to": 0,
+    "pts": 0
+   },
+   "Slav": {
+    "fgp": 0,
+    "ftp": 0,
+    "tpm": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "to": 0,
+    "pts": 0
+   }
+  },
+  "scoreboardCompared": false,
   "scoreboardLagging": false,
   "results": [
    "wk 1: Slav 7-2-0 Mamba (espn), Bizzle 2-6-1 Danna (espn)",
@@ -187,17 +233,17 @@
    "wk 4: Mamba 3-6-0 Slav (espn), Danna 2-6-1 Bizzle (espn)",
    "wk 5: Danna 6-3-0 Mamba (espn), Slav 6-3-0 Bizzle (espn)",
    "wk 6: Mamba 7-2-0 Bizzle (espn), Slav 4-5-0 Danna (espn)",
-   "wk 7: Slav 5-4-0 Mamba (lineups), Bizzle 5-4-0 Danna (lineups)"
+   "wk 7: Slav 5-4-0 Mamba (espn), Bizzle 5-4-0 Danna (espn)"
   ],
   "fixtures": 36,
   "nbaSchedule": {
-   "refreshedFrom": "2026-12-06",
+   "refreshedFrom": "2026-12-07",
    "through": "2027-04-11",
    "changedNext3Weeks": []
   },
   "pro": {
-   "players": 630,
-   "freeAgentsWithTeam": 543
+   "players": 631,
+   "freeAgentsWithTeam": 544
   },
   "pairs": [
    [
