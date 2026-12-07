@@ -17,7 +17,7 @@ const TEAM_IDS = { 1: "Mamba", 2: "Danna", 3: "Bizzle", 4: "Slav" }; // ESPN tea
 const TEAMS = ["Bizzle", "Danna", "Mamba", "Slav"];
 const ME = "Bizzle";
 // ESPN basketball stat ids
-const SID = { pts: 0, blk: 1, stl: 2, ast: 3, reb: 6, to: 11, fgm: 13, fga: 14, ftm: 15, fta: 16, tpm: 17, min: 40, gp: 42 };
+const SID = { pts: 0, blk: 1, stl: 2, ast: 3, reb: 6, to: 11, fgm: 13, fga: 14, ftm: 15, fta: 16, tpm: 17, tpa: 18, min: 40, gp: 42 };
 const RAW = ["fgm", "fga", "ftm", "fta", "tpm", "reb", "ast", "stl", "blk", "to", "pts"];
 const CAT_IDS = [["fgp", 19], ["ftp", 20], ["tpm", 17], ["reb", 6], ["ast", 3], ["stl", 2], ["blk", 1], ["to", 11], ["pts", 0]];
 const BENCH = new Set([12, 13]), IR_SLOT = 13;
@@ -51,17 +51,23 @@ const step = (s) => status.steps.push(s);
 // NBA schedule from ESPN Fantasy's own pro-team schedule (the games ESPN's app counts), keyed by scoring period.
 const NBA_ABBR = { UTAH: "UTA", WSH: "WAS", PHX: "PHO", NOP: "NO", NYK: "NY", GSW: "GS", SAS: "SA" };
 const SITE_TEAMS = new Set(["ATL", "BKN", "BOS", "CHA", "CHI", "CLE", "DAL", "DEN", "DET", "GS", "HOU", "IND", "LAC", "LAL", "MEM", "MIA", "MIL", "MIN", "NO", "NY", "OKC", "ORL", "PHI", "PHO", "POR", "SA", "SAC", "TOR", "UTA", "WAS"]);
-// Replaces every date from `from` on with ESPN's games for it; earlier (final) dates are left alone.
-// Games ESPN hasn't assigned teams to yet (e.g. NBA Cup knockouts) aren't listed, so those days stay short until it does.
-async function refreshSched(prevSched, from, report) {
-  const sched = { ...prevSched };
+async function fetchProTeams() {
   try {
     const url = `${process.env.ESPN_BASE || "https://lm-api-reads.fantasy.espn.com"}/apis/v3/games/fba/seasons/${SEASON}?view=proTeamSchedules_wl`;
     const headers = { Accept: "application/json", "User-Agent": "fantasy-analytics-sync" };
     if (S2 && SWID) headers.Cookie = `espn_s2=${S2}; SWID=${SWID}`;
     const r = await fetch(url, { headers });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const pro = (await r.json()).settings?.proTeams || [];
+    return (await r.json()).settings?.proTeams || [];
+  } catch (e) { status.warnings.push(`Couldn't read ESPN's NBA teams: ${e.message} — player teams and the NBA schedule keep their previous values.`); return []; }
+}
+// Replaces every date from `from` on with ESPN's games for it; earlier (final) dates are left alone.
+// Games ESPN hasn't assigned teams to yet (e.g. NBA Cup knockouts) aren't listed, so those days stay short until it does.
+async function refreshSched(prevSched, from, report, proTeams) {
+  const sched = { ...prevSched };
+  try {
+    const pro = proTeams || [];
+    if (!pro.length) throw new Error("no pro-team schedule from ESPN");
     const byDate = {}, unknown = new Set();
     for (const t of pro) {
       if (!t.id) continue; // id 0 = free agents
@@ -100,6 +106,14 @@ async function get(params, extra = {}) {
 const statLine = (st) => { const o = {}; for (const k of RAW) o[k] = +(st?.[SID[k]] || 0); return o; };
 
 async function main() {
+  // NBA team + positions for every player straight from ESPN, so mid-season trades/signings and players
+  // missing from the preseason list (REF.players) still get the right schedule and show up as free agents.
+  const proTeams = await fetchProTeams(), proAbbr = {};
+  for (const t of proTeams) if (t.id) { const raw = String(t.abbrev || "").toUpperCase(); proAbbr[t.id] = NBA_ABBR[raw] || raw; }
+  const pro = {}, POS = ["PG", "SG", "SF", "PF", "C"];
+  const addPro = (key, name, pl) => { const t = proAbbr[pl.proTeamId]; if (!t || !SITE_TEAMS.has(t)) return;
+    const p = POS.filter((_, i) => (pl.eligibleSlots || []).includes(i)).join("/") || POS[(pl.defaultPositionId || 0) - 1] || "";
+    pro[key] = { n: name, t, p }; };
   if (!S2 || !SWID) throw new Error("ESPN_S2 / ESPN_SWID secrets are not set in GitHub → Settings → Secrets and variables → Actions.");
   const prev = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "league.json"), "utf8"));
 
@@ -149,7 +163,8 @@ async function main() {
       seen.add(norm(n));
       const tot = (pl.stats || []).find((s) => s.seasonId === SEASON && s.statSourceId === 0 && s.statSplitTypeId === 0);
       const gp = +(tot?.stats?.[SID.gp] || 0);
-      if (gp > 0) { const line = statLine(tot.stats), o = { gp, min: +(tot.stats[SID.min] || 0) / gp }; for (const k of RAW) o[k] = line[k] / gp; espn[norm(n)] = o; }
+      if (gp > 0) { const line = statLine(tot.stats), o = { gp, min: +(tot.stats[SID.min] || 0) / gp, tpa: +(tot.stats[SID.tpa] || 0) / gp }; for (const k of RAW) o[k] = line[k] / gp; espn[norm(n)] = o; }
+      addPro(norm(n), n, pl);
     }
   }
   // ----- injuries for every player the site shows: ESPN's own status, not the preseason list -----
@@ -165,7 +180,8 @@ async function main() {
       // real season stats for free agents too, so the site rates them on games played, not just preseason projections
       const tot = (pl.stats || []).find((st) => st.seasonId === SEASON && st.statSourceId === 0 && st.statSplitTypeId === 0);
       const gp = +(tot?.stats?.[SID.gp] || 0);
-      if (gp > 0 && !espn[key]) { const line = statLine(tot.stats), o = { gp, min: +(tot.stats[SID.min] || 0) / gp }; for (const k of RAW) o[k] = line[k] / gp;
+      if (!pro[key]) addPro(key, pl.fullName, pl);
+      if (gp > 0 && !espn[key]) { const line = statLine(tot.stats), o = { gp, min: +(tot.stats[SID.min] || 0) / gp, tpa: +(tot.stats[SID.tpa] || 0) / gp }; for (const k of RAW) o[k] = line[k] / gp;
         if (Math.abs(2 * o.fgm + o.tpm + o.ftm - o.pts) < 0.01) { espn[key] = o; poolStats++; } }
     }
     status.checks.poolStats = poolStats;
@@ -300,22 +316,17 @@ async function main() {
   // ----- NBA schedule: refresh every remaining date from ESPN Fantasy's pro-team schedule -----
   // The schedule used to be carried forward unchanged, so games the NBA adds later (NBA Cup knockout
   // games and the makeup games around them, postponements) never reached the site.
-  const nbaSched = await refreshSched(prev.sched || {}, spDate(curSP), addDays(spDate(curSP), 21));
+  const nbaSched = await refreshSched(prev.sched || {}, spDate(curSP), addDays(spDate(curSP), 21), proTeams);
+  status.checks.pro = { players: Object.keys(pro).length, freeAgentsWithTeam: Object.keys(pro).filter((k) => !seen.has(k)).length };
 
   // ----- write -----
-  const out = { ...prev, sched: nbaSched, espn, injuries: poolN >= 200 ? injuries : { ...(prev.injuries || {}), ...injuries }, injuriesAt: new Date().toISOString(), dead, dropped, trades, season, history, me: ME, logPair: [ME, opp], logWeek: liveMP, teams,
+  const out = { ...prev, sched: nbaSched, pro: Object.keys(pro).length >= 200 ? pro : (prev.pro || pro), espn, injuries: poolN >= 200 ? injuries : { ...(prev.injuries || {}), ...injuries }, injuriesAt: new Date().toISOString(), dead, dropped, trades, season, history, me: ME, logPair: [ME, opp], logWeek: liveMP, teams,
     days: allDays, results, fixtures, updatedAt: new Date().toISOString(), source: { file: "ESPN Fantasy (auto-sync)", at: new Date().toISOString(), espn: true } };
   out.matchup = { ...(prev.matchup || {}), home: ME, away: opp, week: liveMP, from: fromD, avail: 1, current };
   if (fromD > spDate(mpDays(liveMP).slice(-1)[0] || curSP)) out.matchup.from = null;
   fs.writeFileSync(path.join(ROOT, "data", "league.json"), JSON.stringify(out));
   status.ok = true; status.checks.pairs = pairs; status.checks.from = out.matchup.from;
   step("league.json written");
-  // Keep the free Supabase project (trade block) awake: it pauses after a week without requests.
-  try {
-    const html2 = fs.readFileSync(path.join(ROOT, "index.html"), "utf8"), u = (html2.match(/const TB=\{url:"([^"]+)",key:"([^"]+)"/) || []);
-    if (u[1] && !u[1].startsWith("__")) { const r = await fetch(`${u[1]}/rest/v1/trade_block?select=id`, { headers: { apikey: u[2], Authorization: "Bearer " + u[2] } });
-      status.checks.tradeBlock = r.ok ? (await r.json()).length : `HTTP ${r.status}`; }
-  } catch (e) { status.warnings.push("Trade block ping failed: " + e.message); }
 }
 
 main().catch((e) => { status.ok = false; status.error = String(e && e.message || e); })

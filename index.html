@@ -325,6 +325,18 @@ const norm=s=>String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toL
 const PMAP=new Map(REF.players.map(p=>[norm(p.n),p]));
 const ALIAS={"alexandre sarr":"alex sarr","nic claxton":"nicolas claxton","bobby portis jr":"bobby portis","pj washington jr":"pj washington"};
 const ref=name=>PMAP.get(norm(name))||PMAP.get(ALIAS[norm(name)]);
+// After each load: take NBA team + positions from ESPN (the preseason list goes stale with trades and signings),
+// and add players ESPN has stats for who aren't in the preseason list, so they can be rated and picked up.
+function applyPro(){const P=state.pro||{};if(!Object.keys(P).length)return;
+  REF.players.forEach(p=>{const x=P[norm(p.n)]||P[ALIAS[norm(p.n)]];if(x){p.t=x.t;if(x.p)p.p=x.p}});
+  Object.entries(P).forEach(([k,x])=>{if(ref(x.n)||PMAP.has(k))return;const a=(state.espn||{})[k];if(!a||!(a.gp>=3))return;
+    const p={n:x.n,t:x.t,p:x.p,espnOnly:true};REF.players.push(p);PMAP.set(k,p)});
+  REPL=null;TGC=null;invalidate();}
+// Free agents without a preseason projection count once they have 10+ games of real stats.
+// Minutes and three-point shooting from ESPN. 3P% at 40%+ on 3+ attempts a game is flagged: well above the ~36% norm, likely to cool.
+const shotLine=n=>{const a=(state.espn||{})[norm(n)];if(!a)return null;const p3=a.tpa>0?a.tpm/a.tpa:null;return {min:a.min,tpa:a.tpa,p3,hot:p3!=null&&p3>=.40&&a.tpa>=3}};
+const p3Cell=s=>!s||s.p3==null?"—":`<span${s.hot?' style="color:var(--warn)" title="Well above the ~36% norm on real volume: likely to cool off"':""}>${(s.p3*100).toFixed(1)}%${s.hot?" ↑":""}</span> <span class="muted small">(${s.tpa.toFixed(1)})</span>`;
+const ratedFA=p=>!!(p.pj||((state.espn||{})[norm(p.n)]||{}).gp>=SEASON_GP);
 // Injury status: ESPN's live status once the sync has run; the preseason list only as a fallback.
 const injOf=n=>{if(state.injuries){const i=state.injuries;return i[norm(n)]||i[ALIAS[norm(n)]]||""}const r=ref(n);return r&&r.inj?"OUT":""};
 const INJ_LABEL={OUT:"out",DAY_TO_DAY:"dtd",SUSPENSION:"susp",QUESTIONABLE:"q",DOUBTFUL:"doubt",INJURY_RESERVE:"ir"};
@@ -368,7 +380,16 @@ function eff(tp){
 const nbaTeam=n=>{const r=ref(n);return r?r.t:""};
 const posOf=n=>{const r=ref(n);return r?r.p:""};
 function eligible(pos){const s=new Set(["UTIL"]);String(pos||"").toUpperCase().split(/[\/,\s]+/).forEach(x=>{if(["PG","SG","SF","PF","C"].includes(x))s.add(x)});if(s.has("PG")||s.has("SG"))s.add("G");if(s.has("SF")||s.has("PF"))s.add("F");return s}
-function availOf(e){return state.matchup.avail&&e&&e.gp?Math.min(1,e.gp/82):1}
+// Share of his team's games a player is expected to play (when the risk setting is on): games he has played ÷ games
+// his team has played so far, shrunk toward his preseason games projection (or a league-typical 85%) while the sample is small.
+const AVAIL_PRIOR=.85,AVAIL_K=20;let TGC=null;
+function teamGamesSoFar(t){if(!t)return 0;if(!TGC){TGC={};const last=Object.keys(state.days||{}).sort().pop()||"";
+  Object.entries(state.sched||{}).forEach(([d,ts])=>{if(d<=last)ts.forEach(x=>TGC[x]=(TGC[x]||0)+1)})}return TGC[t]||0}
+function availOf(e,n){if(!state.matchup.avail||!e)return 1;
+  const r=n?ref(n):null,pj=r&&r.pj,prior=pj&&pj.gp?Math.min(1,pj.gp/82):AVAIL_PRIOR;
+  const a=n?(state.espn||{})[norm(n)]:null,tg=n?teamGamesSoFar(nbaTeam(n)):0;
+  if(!a||!a.gp||!tg)return prior;
+  const w=tg/(tg+AVAIL_K);return Math.min(1,w*Math.min(1,a.gp/tg)+(1-w)*prior)}
 function rostered(){const m=new Map();TEAMS.forEach(t=>(state.teams[t]||[]).forEach(p=>m.set(norm(p.n),t)));return m}
 
 /* ---------- storage ---------- */
@@ -385,7 +406,7 @@ const PREF_KEY="fa-prefs";
 function save(){try{const M=state.matchup;localStorage.setItem(PREF_KEY,JSON.stringify({home:M.home,away:M.away,week:M.week,from:M.from,avail:M.avail}))}catch(e){}}
 async function load(){
   renderAll();
-  try{const r=await fetch("data/league.json",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();state=migrate(Object.assign(state,d));state.pubFrom=(d.matchup||{}).from||null;
+  try{const r=await fetch("data/league.json",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();state=migrate(Object.assign(state,d));applyPro();state.pubFrom=(d.matchup||{}).from||null;
     try{const p=JSON.parse(localStorage.getItem(PREF_KEY)||"null");if(p){const pub=(d.matchup||{}).from;["home","away","week","from","avail"].forEach(k=>{if(k==="from"&&pub&&(!p.from||p.from<pub))return;if(p[k]!==undefined&&p[k]!==null)state.matchup[k]=p[k]})}}catch(e){}
     const t=state.updatedAt||(state.source&&state.source.at);setSync(t?`Data updated ${fmtDate(t)}`:"League data loaded");
   }catch(e){setSync("Couldn't load data/league.json")}
@@ -432,14 +453,14 @@ function planRoster(roster,W,from,valFn){
       raw+=cands.length;
       const {started,slotOf}=assignDay(cands);
       const row={d,on:[],off:[]};
-      cands.forEach((x,i)=>{if(started.has(i)){x.used++;games.set(x.tp,(games.get(x.tp)||0)+availOf(x.e));row.on.push([x.tp.n,slotOf[i]])}else{benched++;row.off.push(x.tp.n)}});
+      cands.forEach((x,i)=>{if(started.has(i)){x.used++;games.set(x.tp,(games.get(x.tp)||0)+availOf(x.e,x.tp.n));row.on.push([x.tp.n,slotOf[i]])}else{benched++;row.off.push(x.tp.n)}});
       days.push(row);
     });
     return {games,days,benched,raw,daily:true};
   }
   const left=W.days-weekDates(W).indexOf(from),share=W.days?left/W.days:0,capTotal=(+state.matchup.slots||10)*left;
   let used=0;
-  ps.forEach(x=>{const g=Math.min(x.cap,((REF.schedule[x.nba]||[])[W.w-1]||0)*share);raw+=g;const take=Math.max(0,Math.min(g,capTotal-used));used+=take;benched+=g-take;if(take>0)games.set(x.tp,take*availOf(x.e))});
+  ps.forEach(x=>{const g=Math.min(x.cap,((REF.schedule[x.nba]||[])[W.w-1]||0)*share);raw+=g;const take=Math.max(0,Math.min(g,capTotal-used));used+=take;benched+=g-take;if(take>0)games.set(x.tp,take*availOf(x.e,x.tp.n))});
   return {games,days,benched,raw,daily:false};
 }
 /* ---------- bench audit ---------- */
@@ -480,7 +501,7 @@ function benchAudit(home,away,W,from){
     row.off.forEach(xn=>{const xt=byName.get(xn),xe=eff(xt);let best=null;
       on.forEach(sn=>{const lineup=on.filter(n=>n!==sn).concat(xn).map(n=>({elig:eligible(posOf(n))}));
         if(assignDay(lineup).started.size<lineup.length)return;
-        const st=byName.get(sn),g=new Map(pZ.games);g.set(st,(g.get(st)||0)-availOf(eff(st)));g.set(xt,(g.get(xt)||0)+availOf(xe));
+        const st=byName.get(sn),g=new Map(pZ.games);g.set(st,(g.get(st)||0)-availOf(eff(st),st.n));g.set(xt,(g.get(xt)||0)+availOf(xe,xn));
         const d=catOdds(distFrom({games:g}),dB,cA,cB).exp-oZ.exp;if(!best||d>best.d)best={out:sn,d}});
       swaps.push({d:row.d,n:xn,best})})});
   const diff=(a,b)=>{const out=[];a.days.forEach((r,i)=>{const A=new Set(r.on.map(x=>x[0])),B=new Set((b.days[i]||{on:[]}).on.map(x=>x[0]));
@@ -523,7 +544,7 @@ function faGamesLeft(p,W,from){if(hasDaily(W))return weekDates(W).filter(d=>d>=f
 const banned=()=>new Set((state.dropped||{})[state.matchup.home]||[]);
 function bestFA(key,W,from){ // best free agent per-game in a category with games left
   const own=rostered(),ban=banned();let best=null;
-  REF.players.forEach(p=>{if(!p.pj||p.inj||own.has(norm(p.n))||ban.has(norm(p.n)))return;const g=faGamesLeft(p,W,from);if(g<1)return;
+  REF.players.forEach(p=>{if(!ratedFA(p)||p.inj||own.has(norm(p.n))||ban.has(norm(p.n)))return;const g=faGamesLeft(p,W,from);if(g<1)return;
     const e=eff({n:p.n});const val=key==="to"?-(e.to):e[key];if(!best||val>best.val)best={p,val,per:e[key],g}});
   return best;
 }
@@ -725,9 +746,9 @@ function renderPlayers(){
   rows=rows.filter(x=>cur==="Rostered"?x.t!=="FA":cur==="Free agents"?x.t==="FA":x.t===cur).filter(x=>!q||x.k.includes(q)).filter(x=>z.has(x.k)||x.t!=="FA");
   rows.sort((a,b)=>((z.get(b.k)||{}).total??-99)-((z.get(a.k)||{}).total??-99));rows=rows.slice(0,150);
   const zc=v=>v==null?"":`style="color:${v>=.5?"var(--ok)":v<=-.5?"var(--bad)":"inherit"}"`;
-  let h=`<table><tr><th>Player</th><th>Owner</th><th>NBA</th><th>Pos</th><th>$ 26/27</th><th>$ 27/28</th><th>Stats</th><th>Value</th>${CATS.map(c=>`<th${PUNT.has(c.k)?' class="muted" title="Punted: not in Value"':""}>${c.l}</th>`).join("")}<th>Value per $</th></tr>`;
+  let h=`<table><tr><th>Player</th><th>Owner</th><th>NBA</th><th>Pos</th><th>$ 26/27</th><th>$ 27/28</th><th>Stats</th><th>MIN</th><th>3P% (3PA)</th><th>Value</th>${CATS.map(c=>`<th${PUNT.has(c.k)?' class="muted" title="Punted: not in Value"':""}>${c.l}</th>`).join("")}<th>Value per $</th></tr>`;
   rows.forEach(({r,k,t})=>{const tp=byName.get(k),z1=z.get(k),e=eff(tp||{n:r.n}),sal=tp&&tp.salary;
-    h+=`<tr><td>${esc(r.n)}${injTag(r.n)}${tp&&tp.status!=="active"&&!(tp.status==="out"&&injOf(r.n)==="OUT")?` <span class="tag">${esc(tp.status)}</span>`:""}</td><td>${t==="FA"?"FA":badge(t,20)}</td><td>${esc(r.t)}</td><td>${esc(r.p||"")}</td><td>${sal?"$"+sal:"—"}</td><td>${sal?"$"+escal(sal):"—"}</td><td class="muted small">${e?e.src:"—"}</td>
+    h+=`<tr><td>${esc(r.n)}${injTag(r.n)}${tp&&tp.status!=="active"&&!(tp.status==="out"&&injOf(r.n)==="OUT")?` <span class="tag">${esc(tp.status)}</span>`:""}</td><td>${t==="FA"?"FA":badge(t,20)}</td><td>${esc(r.t)}</td><td>${esc(r.p||"")}</td><td>${sal?"$"+sal:"—"}</td><td>${sal?"$"+escal(sal):"—"}</td><td class="muted small">${e?e.src:"—"}</td><td>${(s=>s&&s.min?s.min.toFixed(1):"—")(shotLine(r.n))}</td><td>${p3Cell(shotLine(r.n))}</td>
     <td><b ${zc(z1&&z1.total/3)}>${z1?z1.total.toFixed(1):"—"}</b></td>${CATS.map(c=>`<td ${zc(z1&&z1[c.k])}>${z1?z1[c.k].toFixed(1):""}</td>`).join("")}<td>${z1&&sal?(z1.total/escal(sal)*10).toFixed(2):""}</td></tr>`});
   $("pTable").innerHTML=h+`</table><p class="small muted" style="margin-top:8px">Showing up to 150. Value per $ = total z ÷ next-year salary × 10.</p>`;
 }
@@ -961,7 +982,7 @@ function gwActual(t,d){const o=zeroLine();let g=0,bench=0;dayRows(d,t).forEach(r
 function gwSum(lines){const o=zeroLine();o.g=0;o.bench=0;lines.forEach(l=>{RAW.forEach(k=>o[k]+=l[k]||0);o.g+=l.g||0;o.bench+=l.bench||0});return o}
 // Expected line for one planned day: every starter's per-game line, discounted by availability.
 function gwPlanDay(row,t){const o=zeroLine();o.g=0;o.bench=row.off.length;const ros=state.teams[t]||[];
-  row.on.forEach(([n])=>{const e=eff(ros.find(p=>p.n===n)||{n});if(!e)return;const a=availOf(e);o.g+=a;RAW.forEach(k=>o[k]+=a*(e[k]||0))});return o}
+  row.on.forEach(([n])=>{const e=eff(ros.find(p=>p.n===n)||{n});if(!e)return;const a=availOf(e,n);o.g+=a;RAW.forEach(k=>o[k]+=a*(e[k]||0))});return o}
 function gwModel(a,b,wk){
   const W=REF.weeks[wk-1];if(!W)return null;const ds=weekDates(W),days=state.days||{};
   const live=wk===+state.logWeek;
@@ -1104,15 +1125,15 @@ function gwFreeAgents(M){
   const t=M.a;if(M.final||!M.r)return "";const W=M.W,from=M.from,z=zScores(),own=rostered();
   const swing=M.cats.filter(x=>x.w>.25&&x.w<.75).map(x=>x.c);
   const keep=state.matchup.home;state.matchup.home=t;const ban=banned();state.matchup.home=keep;
-  const fas=REF.players.filter(p=>p.pj&&!["OUT","INJURY_RESERVE","SUSPENSION"].includes(injOf(p.n))&&!own.has(norm(p.n))&&!ban.has(norm(p.n))).map(p=>{const zz=z.get(norm(p.n)),gs=faGamesLeft(p,W,from),g=gs*(state.matchup.avail?Math.min(1,p.pj.gp/82):1);
+  const fas=REF.players.filter(p=>ratedFA(p)&&!["OUT","INJURY_RESERVE","SUSPENSION"].includes(injOf(p.n))&&!own.has(norm(p.n))&&!ban.has(norm(p.n))).map(p=>{const zz=z.get(norm(p.n)),gs=faGamesLeft(p,W,from),g=gs*availOf(eff({n:p.n}),p.n);
     return {p,zz,g,gs,score:(zz?zz.total:0)*g,sw:swing.reduce((s,c)=>s+(zz?zz[c.k]:0),0)}}).filter(x=>x.zz&&x.g>0).sort((a,b)=>b.score-a.score).slice(0,10);
   if(!fas.length)return "";
   const days=hasDaily(W)?weekDates(W).filter(d=>d>=from):[];
   return `<div class="card"><h3>Free agents for the rest of the week <span class="muted small">· ${esc(tname(t))}</span></h3>
     <p class="small muted">Unrostered players ranked by value per game × games left (discounted by games-played history when the risk setting is on). Swing-category value counts only ${swing.length?swing.map(c=>c.l).join(", "):"the categories still in play (none right now)"}. Excludes ESPN OUT and players ${esc(t)} has dropped this season.</p>
-    <div class="scroll"><table class="bi"><thead><tr><th>Player</th><th class="l">NBA</th><th>Games left</th>${days.length?'<th class="l">Game days</th>':""}<th>Value / game</th><th>Rest-of-week value</th>${swing.length?"<th>Swing-cat value</th>":""}<th class="l">Strongest in</th></tr></thead><tbody>`+
+    <div class="scroll"><table class="bi"><thead><tr><th>Player</th><th class="l">NBA</th><th>Games left</th>${days.length?'<th class="l">Game days</th>':""}<th>MIN</th><th>3P% (3PA)</th><th>Value / game</th><th>Rest-of-week value</th>${swing.length?"<th>Swing-cat value</th>":""}<th class="l">Strongest in</th></tr></thead><tbody>`+
     fas.map(x=>{const best=CATS.map(c=>[c.l,x.zz[c.k]]).sort((a,b)=>b[1]-a[1]).slice(0,3).filter(b=>b[1]>0.3).map(b=>b[0]).join(", ");
-      return `<tr><td>${esc(x.p.n)}</td><td class="l">${esc(x.p.t)}</td><td>${Math.round(x.gs)}</td>${days.length?`<td class="l small">${days.filter(d=>plays(x.p.t,d)).map(dayLabel).join(", ")}</td>`:""}<td>${fmt1(x.zz.total)}</td><td><b>${fmt1(x.score)}</b></td>${swing.length?`<td class="${x.sw>0?"delta-pos":"delta-neg"}">${sgn(x.sw,1)}</td>`:""}<td class="l">${best||"—"}</td></tr>`}).join("")+`</tbody></table></div></div>`;
+      return `<tr><td>${esc(x.p.n)}</td><td class="l">${esc(x.p.t)}</td><td>${Math.round(x.gs)}</td>${days.length?`<td class="l small">${days.filter(d=>plays(x.p.t,d)).map(dayLabel).join(", ")}</td>`:""}<td>${(s=>s&&s.min?s.min.toFixed(1):"—")(shotLine(x.p.n))}</td><td>${p3Cell(shotLine(x.p.n))}</td><td>${fmt1(x.zz.total)}</td><td><b>${fmt1(x.score)}</b></td>${swing.length?`<td class="${x.sw>0?"delta-pos":"delta-neg"}">${sgn(x.sw,1)}</td>`:""}<td class="l">${best||"—"}</td></tr>`}).join("")+`</tbody></table></div></div>`;
 }
 function gwLeagueTable(Ms){
   const rows=[];Ms.forEach(M=>[[M.A,M.B,M.a,M.b,1],[M.B,M.A,M.b,M.a,-1]].forEach(([S,O,t,o,sg])=>{
@@ -1427,7 +1448,7 @@ function faPool(t){const z=zScores(),own=rostered(),ban=new Set((state.dropped||
 function renderSignLists(){
   const t=$("sTeam").value||state.me||"Bizzle";teamOpts($("sTeam"),t);
   const curA=$("sAdd").value,curD=$("sDrop").value,z=zScores();
-  $("sAdd").innerHTML=faPool(t).map(x=>`<option value="${esc(x.p.n)}"${x.p.n===curA?" selected":""}>${esc(x.p.n)} · ${esc(x.p.t)} ${esc(x.p.p||"")} · value ${fmt1(x.z)}${x.inj?" · "+esc(x.inj.toLowerCase().replace(/_/g," ")):""}</option>`).join("");
+  $("sAdd").innerHTML=faPool(t).map(x=>`<option value="${esc(x.p.n)}"${x.p.n===curA?" selected":""}>${esc(x.p.n)} · ${esc(x.p.t)} ${esc(x.p.p||"")} · value ${fmt1(x.z)}${(s=>s&&s.hot?" · 3P% "+(s.p3*100).toFixed(0)+"% ↑":"")(shotLine(x.p.n))}${x.inj?" · "+esc(x.inj.toLowerCase().replace(/_/g," ")):""}</option>`).join("");
   const c=kcCapRow(t),ros=(state.teams[t]||[]).filter(p=>p.status!=="ir").slice().sort((x,y)=>((z.get(norm(x.n))||{}).total??-9)-((z.get(norm(y.n))||{}).total??-9));
   $("sDrop").innerHTML=(c.open?`<option value="">Empty roster spot (no drop)</option>`:"")+ros.map(p=>`<option value="${esc(p.n)}"${p.n===curD?" selected":""}>${esc(p.n)} · $${p.salary} · value ${fmt1((z.get(norm(p.n))||{}).total??0)}</option>`).join("");
   $("sNote").textContent=`${tname(t)}: $${c.room} under the hard cap (${c.picks} pickups left)${c.open?`, ${c.open} empty roster spot${c.open>1?"s":""}`:", roster full"}.`;
