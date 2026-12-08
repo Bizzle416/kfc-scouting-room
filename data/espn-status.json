@@ -1,6 +1,6 @@
 {
  "ok": true,
- "at": "2026-12-08T08:11:40.431Z",
+ "at": "2026-12-08T19:31:52.559Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
@@ -37,10 +37,10 @@
    ],
    "today": "2026-12-08"
   },
-  "poolStats": 382,
+  "poolStats": 387,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 106,
+   "flagged": 109,
    "sample": [
     [
      "jamal murray",
@@ -84,7 +84,7 @@
     ],
     [
      "ty jerome",
-     "DAY_TO_DAY"
+     "OUT"
     ],
     [
      "giannis antetokounmpo",
@@ -98,7 +98,7 @@
    "moved": [],
    "dropped": []
   },
-  "espnPlayers": 469,
+  "espnPlayers": 474,
   "liveWeek": {
    "espn": 8,
    "site": 8
@@ -227,7 +227,7 @@
     "pts": 143
    }
   },
-  "scoreboardCompared": true,
+  "scoreboardCompared": false,
   "scoreboardLagging": false,
   "results": [
    "wk 1: Slav 7-2-0 Mamba (espn), Bizzle 2-6-1 Danna (espn)",
@@ -245,8 +245,8 @@
    "changedNext3Weeks": []
   },
   "pro": {
-   "players": 629,
-   "freeAgentsWithTeam": 542
+   "players": 630,
+   "freeAgentsWithTeam": 543
   },
   "pairs": [
    [
