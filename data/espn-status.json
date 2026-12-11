@@ -1,12 +1,12 @@
 {
  "ok": true,
- "at": "2026-12-09T22:27:28.602Z",
+ "at": "2026-12-11T00:11:48.607Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
   "league read",
-  "rosters read for scoring period 52",
-  "daily lineups read: 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-05, 2026-12-06, 2026-12-07, 2026-12-08",
+  "rosters read for scoring period 53",
+  "daily lineups read: 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-05, 2026-12-06, 2026-12-07, 2026-12-08, 2026-12-09",
   "league.json written"
  ],
  "warnings": [],
@@ -24,8 +24,8 @@
    "4:Klaw Patrol"
   ],
   "period": {
-   "currentScoringPeriod": 51,
-   "latestScoringPeriod": 51,
+   "currentScoringPeriod": 52,
+   "latestScoringPeriod": 52,
    "currentMatchupPeriod": 8,
    "mp1": [
     1,
@@ -35,24 +35,16 @@
     5,
     6
    ],
-   "today": "2026-12-09"
+   "today": "2026-12-10"
   },
   "poolStats": 388,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 110,
+   "flagged": 100,
    "sample": [
     [
      "luka doncic",
-     "DAY_TO_DAY"
-    ],
-    [
-     "jamal murray",
-     "DAY_TO_DAY"
-    ],
-    [
-     "josh giddey",
-     "DAY_TO_DAY"
+     "OUT"
     ],
     [
      "caleb wilson",
@@ -64,10 +56,6 @@
     ],
     [
      "jaren jackson jr",
-     "OUT"
-    ],
-    [
-     "evan mobley",
      "OUT"
     ],
     [
@@ -83,12 +71,24 @@
      "OUT"
     ],
     [
-     "rj barrett",
+     "ty jerome",
      "OUT"
     ],
     [
-     "ty jerome",
+     "anthony edwards",
+     "OUT"
+    ],
+    [
+     "cameron boozer",
+     "OUT"
+    ],
+    [
+     "dylan harper",
      "DAY_TO_DAY"
+    ],
+    [
+     "paolo banchero",
+     "OUT"
     ]
    ]
   },
@@ -106,8 +106,9 @@
   "finalBy": {
    "2026-12-07": "clock",
    "2026-12-08": "clock",
-   "2026-12-09": "not yet",
+   "2026-12-09": "clock",
    "2026-12-10": "not yet",
+   "2026-12-11": "not yet",
    "2026-11-30": "clock",
    "2026-12-01": "clock",
    "2026-12-02": "clock",
@@ -118,14 +119,15 @@
   },
   "finalDays": [
    "2026-12-07",
-   "2026-12-08"
+   "2026-12-08",
+   "2026-12-09"
   ],
   "matchupPeriods": {
    "espn": 18,
    "siteRegularSeason": 18
   },
   "weekBoundaries": {
-   "today": "2026-12-09",
+   "today": "2026-12-10",
    "espnMatchupPeriod": 8,
    "siteWeek": 8
   },
@@ -242,13 +244,13 @@
   ],
   "fixtures": 36,
   "nbaSchedule": {
-   "refreshedFrom": "2026-12-09",
+   "refreshedFrom": "2026-12-10",
    "through": "2027-04-11",
    "changedNext3Weeks": []
   },
   "pro": {
-   "players": 629,
-   "freeAgentsWithTeam": 542
+   "players": 631,
+   "freeAgentsWithTeam": 544
   },
   "pairs": [
    [
@@ -260,6 +262,6 @@
     "Slav"
    ]
   ],
-  "from": "2026-12-09"
+  "from": "2026-12-10"
  }
 }
