@@ -1,12 +1,12 @@
 {
  "ok": true,
- "at": "2026-12-12T00:31:01.338Z",
+ "at": "2026-12-12T23:06:24.567Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
   "league read",
-  "rosters read for scoring period 54",
-  "daily lineups read: 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-05, 2026-12-06, 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10",
+  "rosters read for scoring period 55",
+  "daily lineups read: 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-05, 2026-12-06, 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-11",
   "league.json written"
  ],
  "warnings": [],
@@ -24,8 +24,8 @@
    "4:Klaw Patrol"
   ],
   "period": {
-   "currentScoringPeriod": 53,
-   "latestScoringPeriod": 53,
+   "currentScoringPeriod": 54,
+   "latestScoringPeriod": 54,
    "currentMatchupPeriod": 8,
    "mp1": [
     1,
@@ -35,12 +35,12 @@
     5,
     6
    ],
-   "today": "2026-12-11"
+   "today": "2026-12-12"
   },
-  "poolStats": 388,
+  "poolStats": 389,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 101,
+   "flagged": 108,
    "sample": [
     [
      "luka doncic",
@@ -67,6 +67,14 @@
      "OUT"
     ],
     [
+     "kyrie irving",
+     "DAY_TO_DAY"
+    ],
+    [
+     "paul george",
+     "DAY_TO_DAY"
+    ],
+    [
      "ty jerome",
      "OUT"
     ],
@@ -81,14 +89,6 @@
     [
      "cameron boozer",
      "OUT"
-    ],
-    [
-     "dylan harper",
-     "DAY_TO_DAY"
-    ],
-    [
-     "paolo banchero",
-     "OUT"
     ]
    ]
   },
@@ -98,7 +98,7 @@
    "moved": [],
    "dropped": []
   },
-  "espnPlayers": 475,
+  "espnPlayers": 476,
   "liveWeek": {
    "espn": 8,
    "site": 8
@@ -108,8 +108,9 @@
    "2026-12-08": "clock",
    "2026-12-09": "clock",
    "2026-12-10": "clock",
-   "2026-12-11": "not yet",
+   "2026-12-11": "clock",
    "2026-12-12": "not yet",
+   "2026-12-13": "not yet",
    "2026-11-30": "clock",
    "2026-12-01": "clock",
    "2026-12-02": "clock",
@@ -122,14 +123,15 @@
    "2026-12-07",
    "2026-12-08",
    "2026-12-09",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-11"
   ],
   "matchupPeriods": {
    "espn": 18,
    "siteRegularSeason": 18
   },
   "weekBoundaries": {
-   "today": "2026-12-11",
+   "today": "2026-12-12",
    "espnMatchupPeriod": 8,
    "siteWeek": 8
   },
@@ -175,7 +177,7 @@
    },
    "Slav": {
     "fgm": 142,
-    "fga": 282,
+    "fga": 283,
     "ftm": 97,
     "fta": 111,
     "tpm": 50,
@@ -222,7 +224,7 @@
     "pts": 37
    },
    "Slav": {
-    "fgp": 0.5035461,
+    "fgp": 0.50176678,
     "ftp": 0.87387387,
     "tpm": 50,
     "reb": 94,
@@ -246,13 +248,13 @@
   ],
   "fixtures": 36,
   "nbaSchedule": {
-   "refreshedFrom": "2026-12-11",
+   "refreshedFrom": "2026-12-12",
    "through": "2027-04-11",
    "changedNext3Weeks": []
   },
   "pro": {
-   "players": 631,
-   "freeAgentsWithTeam": 544
+   "players": 630,
+   "freeAgentsWithTeam": 543
   },
   "pairs": [
    [
@@ -264,6 +266,6 @@
     "Slav"
    ]
   ],
-  "from": "2026-12-11"
+  "from": "2026-12-12"
  }
 }
