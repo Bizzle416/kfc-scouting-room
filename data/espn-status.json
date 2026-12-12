@@ -1,6 +1,6 @@
 {
  "ok": true,
- "at": "2026-12-11T10:30:29.183Z",
+ "at": "2026-12-12T00:31:01.338Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
@@ -40,7 +40,7 @@
   "poolStats": 388,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 99,
+   "flagged": 101,
    "sample": [
     [
      "luka doncic",
@@ -71,6 +71,10 @@
      "OUT"
     ],
     [
+     "jusuf nurkic",
+     "DAY_TO_DAY"
+    ],
+    [
      "anthony edwards",
      "OUT"
     ],
@@ -85,20 +89,13 @@
     [
      "paolo banchero",
      "OUT"
-    ],
-    [
-     "og anunoby",
-     "DAY_TO_DAY"
     ]
    ]
   },
   "trades": 8,
   "rosterChanges": {
    "added": [],
-   "moved": [
-    "Ivica Zubac: Bizzle → Danna ($4)",
-    "Jabari Smith Jr.: Danna → Bizzle ($5)"
-   ],
+   "moved": [],
    "dropped": []
   },
   "espnPlayers": 475,
@@ -236,7 +233,7 @@
     "pts": 431
    }
   },
-  "scoreboardCompared": true,
+  "scoreboardCompared": false,
   "scoreboardLagging": false,
   "results": [
    "wk 1: Slav 7-2-0 Mamba (espn), Bizzle 2-6-1 Danna (espn)",
@@ -254,8 +251,8 @@
    "changedNext3Weeks": []
   },
   "pro": {
-   "players": 630,
-   "freeAgentsWithTeam": 543
+   "players": 631,
+   "freeAgentsWithTeam": 544
   },
   "pairs": [
    [
