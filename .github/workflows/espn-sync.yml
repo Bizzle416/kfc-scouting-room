@@ -42,5 +42,6 @@ jobs:
           git add data/league.json data/espn-status.json
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "ESPN sync $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase origin main
+          # A run that overlaps another keeps its own (newer) data on conflict instead of failing.
+          git pull --rebase -X theirs origin main
           git push origin HEAD:main
