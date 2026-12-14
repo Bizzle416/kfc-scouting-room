@@ -1,11 +1,11 @@
 {
  "ok": true,
- "at": "2026-12-14T06:20:15.918Z",
+ "at": "2026-12-14T10:38:10.032Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
   "league read",
-  "rosters read for scoring period 56",
+  "rosters read for scoring period 57",
   "daily lineups read: 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-12, 2026-12-13",
   "league.json written"
  ],
@@ -24,9 +24,9 @@
    "4:Klaw Patrol"
   ],
   "period": {
-   "currentScoringPeriod": 55,
-   "latestScoringPeriod": 55,
-   "currentMatchupPeriod": 8,
+   "currentScoringPeriod": 56,
+   "latestScoringPeriod": 56,
+   "currentMatchupPeriod": 9,
    "mp1": [
     1,
     2,
@@ -35,9 +35,9 @@
     5,
     6
    ],
-   "today": "2026-12-13"
+   "today": "2026-12-14"
   },
-  "poolStats": 393,
+  "poolStats": 392,
   "injuries": {
    "poolPlayers": 750,
    "flagged": 107,
@@ -98,20 +98,21 @@
    "moved": [],
    "dropped": []
   },
-  "espnPlayers": 480,
+  "espnPlayers": 479,
   "liveWeek": {
-   "espn": 8,
+   "espn": 9,
    "site": 9
   },
   "finalBy": {
+   "2026-12-14": "not yet",
+   "2026-12-15": "not yet",
    "2026-12-07": "clock",
    "2026-12-08": "clock",
    "2026-12-09": "clock",
    "2026-12-10": "clock",
    "2026-12-11": "clock",
    "2026-12-12": "clock",
-   "2026-12-13": "scoreboard",
-   "2026-12-14": "not yet"
+   "2026-12-13": "clock"
   },
   "finalDays": [],
   "matchupPeriods": {
@@ -119,9 +120,9 @@
    "siteRegularSeason": 18
   },
   "weekBoundaries": {
-   "today": "2026-12-13",
-   "espnMatchupPeriod": 8,
-   "siteWeek": 8
+   "today": "2026-12-14",
+   "espnMatchupPeriod": 9,
+   "siteWeek": 9
   },
   "liveTotals": {
    "Bizzle": {
@@ -177,7 +178,52 @@
     "pts": 0
    }
   },
-  "espnScoreboard": {},
+  "espnScoreboard": {
+   "Bizzle": {
+    "fgp": 0,
+    "ftp": 0,
+    "tpm": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "to": 0,
+    "pts": 0
+   },
+   "Mamba": {
+    "fgp": 0,
+    "ftp": 0,
+    "tpm": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "to": 0,
+    "pts": 0
+   },
+   "Danna": {
+    "fgp": 0,
+    "ftp": 0,
+    "tpm": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "to": 0,
+    "pts": 0
+   },
+   "Slav": {
+    "fgp": 0,
+    "ftp": 0,
+    "tpm": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "to": 0,
+    "pts": 0
+   }
+  },
   "scoreboardCompared": true,
   "scoreboardLagging": false,
   "results": [
@@ -188,11 +234,11 @@
    "wk 5: Danna 6-3-0 Mamba (espn), Slav 6-3-0 Bizzle (espn)",
    "wk 6: Mamba 7-2-0 Bizzle (espn), Slav 4-5-0 Danna (espn)",
    "wk 7: Slav 5-4-0 Mamba (espn), Bizzle 5-4-0 Danna (espn)",
-   "wk 8: Mamba 6-3-0 Danna (lineups), Bizzle 3-6-0 Slav (lineups)"
+   "wk 8: Mamba 6-3-0 Danna (espn), Bizzle 3-6-0 Slav (espn)"
   ],
   "fixtures": 36,
   "nbaSchedule": {
-   "refreshedFrom": "2026-12-13",
+   "refreshedFrom": "2026-12-14",
    "through": "2027-04-11",
    "changedNext3Weeks": []
   },
