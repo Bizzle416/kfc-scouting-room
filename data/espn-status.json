@@ -1,6 +1,6 @@
 {
  "ok": true,
- "at": "2026-12-14T10:38:10.032Z",
+ "at": "2026-12-14T21:47:07.454Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
@@ -37,10 +37,10 @@
    ],
    "today": "2026-12-14"
   },
-  "poolStats": 392,
+  "poolStats": 391,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 107,
+   "flagged": 112,
    "sample": [
     [
      "luka doncic",
@@ -53,6 +53,10 @@
     [
      "caleb wilson",
      "OUT"
+    ],
+    [
+     "joel embiid",
+     "DAY_TO_DAY"
     ],
     [
      "jaren jackson jr",
@@ -79,15 +83,11 @@
      "DAY_TO_DAY"
     ],
     [
-     "paul george",
+     "rj barrett",
      "OUT"
     ],
     [
      "ty jerome",
-     "OUT"
-    ],
-    [
-     "anthony edwards",
      "OUT"
     ]
    ]
@@ -98,7 +98,7 @@
    "moved": [],
    "dropped": []
   },
-  "espnPlayers": 479,
+  "espnPlayers": 478,
   "liveWeek": {
    "espn": 9,
    "site": 9
@@ -224,7 +224,7 @@
     "pts": 0
    }
   },
-  "scoreboardCompared": true,
+  "scoreboardCompared": false,
   "scoreboardLagging": false,
   "results": [
    "wk 1: Slav 7-2-0 Mamba (espn), Bizzle 2-6-1 Danna (espn)",
@@ -243,8 +243,8 @@
    "changedNext3Weeks": []
   },
   "pro": {
-   "players": 631,
-   "freeAgentsWithTeam": 544
+   "players": 630,
+   "freeAgentsWithTeam": 543
   },
   "pairs": [
    [
