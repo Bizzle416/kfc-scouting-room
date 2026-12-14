@@ -1,12 +1,12 @@
 {
  "ok": true,
- "at": "2026-12-13T22:51:55.860Z",
+ "at": "2026-12-14T06:20:15.918Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
   "league read",
   "rosters read for scoring period 56",
-  "daily lineups read: 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-05, 2026-12-06, 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-12",
+  "daily lineups read: 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-12, 2026-12-13",
   "league.json written"
  ],
  "warnings": [],
@@ -37,18 +37,18 @@
    ],
    "today": "2026-12-13"
   },
-  "poolStats": 392,
+  "poolStats": 393,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 108,
+   "flagged": 107,
    "sample": [
     [
      "luka doncic",
-     "DAY_TO_DAY"
+     "OUT"
     ],
     [
      "jalen johnson",
-     "DAY_TO_DAY"
+     "OUT"
     ],
     [
      "caleb wilson",
@@ -98,10 +98,10 @@
    "moved": [],
    "dropped": []
   },
-  "espnPlayers": 479,
+  "espnPlayers": 480,
   "liveWeek": {
    "espn": 8,
-   "site": 8
+   "site": 9
   },
   "finalBy": {
    "2026-12-07": "clock",
@@ -110,23 +110,10 @@
    "2026-12-10": "clock",
    "2026-12-11": "clock",
    "2026-12-12": "clock",
-   "2026-12-13": "not yet",
-   "2026-11-30": "clock",
-   "2026-12-01": "clock",
-   "2026-12-02": "clock",
-   "2026-12-03": "clock",
-   "2026-12-04": "clock",
-   "2026-12-05": "clock",
-   "2026-12-06": "clock"
+   "2026-12-13": "scoreboard",
+   "2026-12-14": "not yet"
   },
-  "finalDays": [
-   "2026-12-07",
-   "2026-12-08",
-   "2026-12-09",
-   "2026-12-10",
-   "2026-12-11",
-   "2026-12-12"
-  ],
+  "finalDays": [],
   "matchupPeriods": {
    "espn": 18,
    "siteRegularSeason": 18
@@ -138,105 +125,60 @@
   },
   "liveTotals": {
    "Bizzle": {
-    "fgm": 13,
-    "fga": 19,
-    "ftm": 6,
-    "fta": 6,
-    "tpm": 5,
-    "reb": 18,
-    "ast": 5,
-    "stl": 2,
-    "blk": 1,
-    "to": 2,
-    "pts": 37
+    "fgm": 0,
+    "fga": 0,
+    "ftm": 0,
+    "fta": 0,
+    "tpm": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "to": 0,
+    "pts": 0
    },
    "Danna": {
-    "fgm": 161,
-    "fga": 364,
-    "ftm": 84,
-    "fta": 97,
-    "tpm": 37,
-    "reb": 143,
-    "ast": 136,
-    "stl": 29,
-    "blk": 11,
-    "to": 74,
-    "pts": 443
+    "fgm": 0,
+    "fga": 0,
+    "ftm": 0,
+    "fta": 0,
+    "tpm": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "to": 0,
+    "pts": 0
    },
    "Mamba": {
-    "fgm": 175,
-    "fga": 377,
-    "ftm": 94,
-    "fta": 124,
-    "tpm": 47,
-    "reb": 183,
-    "ast": 112,
-    "stl": 33,
-    "blk": 25,
-    "to": 68,
-    "pts": 491
+    "fgm": 0,
+    "fga": 0,
+    "ftm": 0,
+    "fta": 0,
+    "tpm": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "to": 0,
+    "pts": 0
    },
    "Slav": {
-    "fgm": 207,
-    "fga": 419,
-    "ftm": 136,
-    "fta": 160,
-    "tpm": 67,
-    "reb": 132,
-    "ast": 116,
-    "stl": 36,
-    "blk": 22,
-    "to": 64,
-    "pts": 617
+    "fgm": 0,
+    "fga": 0,
+    "ftm": 0,
+    "fta": 0,
+    "tpm": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "to": 0,
+    "pts": 0
    }
   },
-  "espnScoreboard": {
-   "Mamba": {
-    "fgp": 0.46419098,
-    "ftp": 0.75806452,
-    "tpm": 47,
-    "reb": 183,
-    "ast": 112,
-    "stl": 33,
-    "blk": 25,
-    "to": 68,
-    "pts": 491
-   },
-   "Danna": {
-    "fgp": 0.44230769,
-    "ftp": 0.86597938,
-    "tpm": 37,
-    "reb": 143,
-    "ast": 136,
-    "stl": 29,
-    "blk": 11,
-    "to": 74,
-    "pts": 443
-   },
-   "Bizzle": {
-    "fgp": 0.68421053,
-    "ftp": 1,
-    "tpm": 5,
-    "reb": 18,
-    "ast": 5,
-    "stl": 2,
-    "blk": 1,
-    "to": 2,
-    "pts": 37
-   },
-   "Slav": {
-    "fgp": 0.49403341,
-    "ftp": 0.85,
-    "tpm": 67,
-    "reb": 132,
-    "ast": 116,
-    "stl": 36,
-    "blk": 22,
-    "to": 64,
-    "pts": 617
-   }
-  },
-  "scoreboardCompared": false,
+  "espnScoreboard": {},
+  "scoreboardCompared": true,
   "scoreboardLagging": false,
   "results": [
    "wk 1: Slav 7-2-0 Mamba (espn), Bizzle 2-6-1 Danna (espn)",
@@ -245,7 +187,8 @@
    "wk 4: Mamba 3-6-0 Slav (espn), Danna 2-6-1 Bizzle (espn)",
    "wk 5: Danna 6-3-0 Mamba (espn), Slav 6-3-0 Bizzle (espn)",
    "wk 6: Mamba 7-2-0 Bizzle (espn), Slav 4-5-0 Danna (espn)",
-   "wk 7: Slav 5-4-0 Mamba (espn), Bizzle 5-4-0 Danna (espn)"
+   "wk 7: Slav 5-4-0 Mamba (espn), Bizzle 5-4-0 Danna (espn)",
+   "wk 8: Mamba 6-3-0 Danna (lineups), Bizzle 3-6-0 Slav (lineups)"
   ],
   "fixtures": 36,
   "nbaSchedule": {
@@ -259,14 +202,14 @@
   },
   "pairs": [
    [
-    "Mamba",
-    "Danna"
+    "Bizzle",
+    "Mamba"
    ],
    [
-    "Bizzle",
+    "Danna",
     "Slav"
    ]
   ],
-  "from": "2026-12-13"
+  "from": "2026-12-14"
  }
 }
