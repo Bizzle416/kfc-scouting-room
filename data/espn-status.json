@@ -1,6 +1,6 @@
 {
  "ok": true,
- "at": "2026-12-14T21:47:07.454Z",
+ "at": "2026-12-15T03:38:17.444Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
@@ -37,10 +37,10 @@
    ],
    "today": "2026-12-14"
   },
-  "poolStats": 391,
+  "poolStats": 392,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 112,
+   "flagged": 105,
    "sample": [
     [
      "luka doncic",
@@ -55,24 +55,8 @@
      "OUT"
     ],
     [
-     "joel embiid",
-     "DAY_TO_DAY"
-    ],
-    [
-     "jaren jackson jr",
-     "OUT"
-    ],
-    [
      "cade cunningham",
      "OUT"
-    ],
-    [
-     "lamelo ball",
-     "OUT"
-    ],
-    [
-     "kyshawn george",
-     "DAY_TO_DAY"
     ],
     [
      "jaylen brown",
@@ -80,15 +64,31 @@
     ],
     [
      "kyrie irving",
-     "DAY_TO_DAY"
+     "OUT"
     ],
     [
      "rj barrett",
-     "OUT"
+     "DAY_TO_DAY"
     ],
     [
      "ty jerome",
      "OUT"
+    ],
+    [
+     "anthony edwards",
+     "OUT"
+    ],
+    [
+     "alperen sengun",
+     "OUT"
+    ],
+    [
+     "jayson tatum",
+     "OUT"
+    ],
+    [
+     "darryn peterson",
+     "DAY_TO_DAY"
     ]
    ]
   },
@@ -98,7 +98,7 @@
    "moved": [],
    "dropped": []
   },
-  "espnPlayers": 478,
+  "espnPlayers": 479,
   "liveWeek": {
    "espn": 9,
    "site": 9
