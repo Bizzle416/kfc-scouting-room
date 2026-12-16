@@ -1,6 +1,6 @@
 {
  "ok": true,
- "at": "2026-12-16T17:57:46.500Z",
+ "at": "2026-12-16T22:05:21.511Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
@@ -37,10 +37,10 @@
    ],
    "today": "2026-12-16"
   },
-  "poolStats": 390,
+  "poolStats": 389,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 108,
+   "flagged": 113,
    "sample": [
     [
      "luka doncic",
@@ -98,7 +98,7 @@
    "moved": [],
    "dropped": []
   },
-  "espnPlayers": 476,
+  "espnPlayers": 475,
   "liveWeek": {
    "espn": 9,
    "site": 9
