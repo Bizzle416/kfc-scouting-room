@@ -1,6 +1,6 @@
 {
  "ok": true,
- "at": "2026-12-16T22:05:21.511Z",
+ "at": "2026-12-16T23:37:48.561Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
@@ -40,15 +40,11 @@
   "poolStats": 389,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 113,
+   "flagged": 114,
    "sample": [
     [
      "luka doncic",
      "DAY_TO_DAY"
-    ],
-    [
-     "jalen johnson",
-     "OUT"
     ],
     [
      "caleb wilson",
@@ -59,11 +55,19 @@
      "OUT"
     ],
     [
+     "paul george",
+     "OUT"
+    ],
+    [
      "jaylen brown",
      "OUT"
     ],
     [
      "ty jerome",
+     "OUT"
+    ],
+    [
+     "jalen johnson",
      "OUT"
     ],
     [
@@ -85,17 +89,21 @@
     [
      "dylan harper",
      "DAY_TO_DAY"
-    ],
-    [
-     "paolo banchero",
-     "OUT"
     ]
    ]
   },
-  "trades": 8,
+  "trades": 9,
   "rosterChanges": {
    "added": [],
-   "moved": [],
+   "moved": [
+    "Nikola Jokic: Danna → Mamba ($130)",
+    "Paul George: Danna → Mamba ($1)",
+    "Kyrie Irving: Danna → Mamba ($4)",
+    "Jamal Murray: Mamba → Danna ($20)",
+    "Jalen Johnson: Mamba → Danna ($69)",
+    "LaMelo Ball: Mamba → Danna ($12)",
+    "Josh Giddey: Mamba → Danna ($15)"
+   ],
    "dropped": []
   },
   "espnPlayers": 475,
