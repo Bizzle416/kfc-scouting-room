@@ -1,12 +1,12 @@
 {
  "ok": true,
- "at": "2026-12-16T23:37:48.561Z",
+ "at": "2026-12-17T05:12:12.695Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
   "league read",
   "rosters read for scoring period 59",
-  "daily lineups read: 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-12, 2026-12-13, 2026-12-14, 2026-12-15",
+  "daily lineups read: 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-12, 2026-12-13, 2026-12-14, 2026-12-15, 2026-12-16",
   "league.json written"
  ],
  "warnings": [],
@@ -40,12 +40,8 @@
   "poolStats": 389,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 114,
+   "flagged": 112,
    "sample": [
-    [
-     "luka doncic",
-     "DAY_TO_DAY"
-    ],
     [
      "caleb wilson",
      "OUT"
@@ -75,10 +71,6 @@
      "OUT"
     ],
     [
-     "alperen sengun",
-     "DAY_TO_DAY"
-    ],
-    [
      "darryn peterson",
      "OUT"
     ],
@@ -87,23 +79,23 @@
      "OUT"
     ],
     [
-     "dylan harper",
+     "paolo banchero",
+     "OUT"
+    ],
+    [
+     "tyrese haliburton",
      "DAY_TO_DAY"
+    ],
+    [
+     "franz wagner",
+     "OUT"
     ]
    ]
   },
   "trades": 9,
   "rosterChanges": {
    "added": [],
-   "moved": [
-    "Nikola Jokic: Danna → Mamba ($130)",
-    "Paul George: Danna → Mamba ($1)",
-    "Kyrie Irving: Danna → Mamba ($4)",
-    "Jamal Murray: Mamba → Danna ($20)",
-    "Jalen Johnson: Mamba → Danna ($69)",
-    "LaMelo Ball: Mamba → Danna ($12)",
-    "Josh Giddey: Mamba → Danna ($15)"
-   ],
+   "moved": [],
    "dropped": []
   },
   "espnPlayers": 475,
@@ -114,7 +106,7 @@
   "finalBy": {
    "2026-12-14": "clock",
    "2026-12-15": "clock",
-   "2026-12-16": "not yet",
+   "2026-12-16": "scoreboard",
    "2026-12-17": "not yet",
    "2026-12-07": "clock",
    "2026-12-08": "clock",
@@ -126,7 +118,8 @@
   },
   "finalDays": [
    "2026-12-14",
-   "2026-12-15"
+   "2026-12-15",
+   "2026-12-16"
   ],
   "matchupPeriods": {
    "espn": 18,
@@ -139,56 +132,56 @@
   },
   "liveTotals": {
    "Bizzle": {
-    "fgm": 75,
-    "fga": 165,
-    "ftm": 46,
-    "fta": 54,
-    "tpm": 18,
-    "reb": 71,
-    "ast": 47,
-    "stl": 9,
-    "blk": 8,
-    "to": 22,
-    "pts": 214
+    "fgm": 169,
+    "fga": 352,
+    "ftm": 103,
+    "fta": 119,
+    "tpm": 34,
+    "reb": 163,
+    "ast": 93,
+    "stl": 21,
+    "blk": 22,
+    "to": 48,
+    "pts": 475
    },
    "Danna": {
-    "fgm": 70,
-    "fga": 159,
-    "ftm": 41,
-    "fta": 54,
-    "tpm": 21,
-    "reb": 71,
-    "ast": 74,
-    "stl": 8,
-    "blk": 5,
-    "to": 34,
-    "pts": 202
+    "fgm": 131,
+    "fga": 315,
+    "ftm": 77,
+    "fta": 101,
+    "tpm": 42,
+    "reb": 130,
+    "ast": 125,
+    "stl": 18,
+    "blk": 9,
+    "to": 64,
+    "pts": 381
    },
    "Mamba": {
-    "fgm": 98,
-    "fga": 189,
-    "ftm": 62,
-    "fta": 79,
-    "tpm": 26,
-    "reb": 90,
-    "ast": 66,
-    "stl": 16,
-    "blk": 12,
-    "to": 38,
-    "pts": 284
+    "fgm": 150,
+    "fga": 306,
+    "ftm": 87,
+    "fta": 115,
+    "tpm": 39,
+    "reb": 132,
+    "ast": 99,
+    "stl": 28,
+    "blk": 15,
+    "to": 54,
+    "pts": 426
    },
    "Slav": {
-    "fgm": 89,
-    "fga": 187,
-    "ftm": 54,
-    "fta": 63,
-    "tpm": 24,
-    "reb": 85,
-    "ast": 51,
-    "stl": 11,
-    "blk": 9,
-    "to": 18,
-    "pts": 256
+    "fgm": 157,
+    "fga": 324,
+    "ftm": 105,
+    "fta": 124,
+    "tpm": 43,
+    "reb": 134,
+    "ast": 102,
+    "stl": 14,
+    "blk": 21,
+    "to": 45,
+    "pts": 462
    }
   },
   "espnScoreboard": {
@@ -237,8 +230,8 @@
     "pts": 256
    }
   },
-  "scoreboardCompared": false,
-  "scoreboardLagging": false,
+  "scoreboardCompared": true,
+  "scoreboardLagging": true,
   "results": [
    "wk 1: Slav 7-2-0 Mamba (espn), Bizzle 2-6-1 Danna (espn)",
    "wk 2: Mamba 7-2-0 Danna (espn), Bizzle 3-6-0 Slav (espn)",
@@ -269,6 +262,6 @@
     "Slav"
    ]
   ],
-  "from": "2026-12-16"
+  "from": "2026-12-17"
  }
 }
