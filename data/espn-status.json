@@ -1,11 +1,11 @@
 {
  "ok": true,
- "at": "2026-12-19T04:19:27.629Z",
+ "at": "2026-12-19T13:15:04.717Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
   "league read",
-  "rosters read for scoring period 61",
+  "rosters read for scoring period 62",
   "daily lineups read: 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-12, 2026-12-13, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18",
   "league.json written"
  ],
@@ -24,8 +24,8 @@
    "4:Klaw Patrol"
   ],
   "period": {
-   "currentScoringPeriod": 60,
-   "latestScoringPeriod": 60,
+   "currentScoringPeriod": 61,
+   "latestScoringPeriod": 61,
    "currentMatchupPeriod": 9,
    "mp1": [
     1,
@@ -35,16 +35,16 @@
     5,
     6
    ],
-   "today": "2026-12-18"
+   "today": "2026-12-19"
   },
   "poolStats": 393,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 128,
+   "flagged": 126,
    "sample": [
     [
      "scottie barnes",
-     "OUT"
+     "DAY_TO_DAY"
     ],
     [
      "caleb wilson",
@@ -72,11 +72,11 @@
     ],
     [
      "davion mitchell",
-     "OUT"
+     "DAY_TO_DAY"
     ],
     [
      "tyler herro",
-     "OUT"
+     "DAY_TO_DAY"
     ],
     [
      "jalen johnson",
@@ -108,8 +108,9 @@
    "2026-12-15": "clock",
    "2026-12-16": "clock",
    "2026-12-17": "clock",
-   "2026-12-18": "scoreboard",
+   "2026-12-18": "clock",
    "2026-12-19": "not yet",
+   "2026-12-20": "not yet",
    "2026-12-07": "clock",
    "2026-12-08": "clock",
    "2026-12-09": "clock",
@@ -130,7 +131,7 @@
    "siteRegularSeason": 18
   },
   "weekBoundaries": {
-   "today": "2026-12-18",
+   "today": "2026-12-19",
    "espnMatchupPeriod": 9,
    "siteWeek": 9
   },
@@ -190,52 +191,52 @@
   },
   "espnScoreboard": {
    "Bizzle": {
-    "fgp": 0.47314578,
-    "ftp": 0.864,
-    "tpm": 38,
-    "reb": 184,
-    "ast": 113,
-    "stl": 27,
-    "blk": 24,
-    "to": 60,
-    "pts": 516
+    "fgp": 0.48181818,
+    "ftp": 0.85802469,
+    "tpm": 66,
+    "reb": 246,
+    "ast": 157,
+    "stl": 34,
+    "blk": 33,
+    "to": 76,
+    "pts": 735
    },
    "Mamba": {
-    "fgp": 0.49618321,
-    "ftp": 0.74647887,
-    "tpm": 49,
-    "reb": 171,
-    "ast": 124,
-    "stl": 36,
-    "blk": 20,
-    "to": 73,
-    "pts": 545
+    "fgp": 0.49335863,
+    "ftp": 0.74736842,
+    "tpm": 73,
+    "reb": 218,
+    "ast": 174,
+    "stl": 46,
+    "blk": 28,
+    "to": 98,
+    "pts": 735
    },
    "Danna": {
-    "fgp": 0.41772152,
-    "ftp": 0.79338843,
-    "tpm": 51,
-    "reb": 161,
-    "ast": 146,
-    "stl": 22,
-    "blk": 16,
-    "to": 74,
-    "pts": 477
+    "fgp": 0.41935484,
+    "ftp": 0.76646707,
+    "tpm": 63,
+    "reb": 220,
+    "ast": 212,
+    "stl": 30,
+    "blk": 24,
+    "to": 105,
+    "pts": 659
    },
    "Slav": {
-    "fgp": 0.48767123,
-    "ftp": 0.85507246,
-    "tpm": 49,
-    "reb": 148,
-    "ast": 117,
-    "stl": 19,
-    "blk": 22,
-    "to": 47,
-    "pts": 523
+    "fgp": 0.47151277,
+    "ftp": 0.84057971,
+    "tpm": 67,
+    "reb": 206,
+    "ast": 160,
+    "stl": 28,
+    "blk": 30,
+    "to": 65,
+    "pts": 721
    }
   },
   "scoreboardCompared": true,
-  "scoreboardLagging": true,
+  "scoreboardLagging": false,
   "results": [
    "wk 1: Slav 7-2-0 Mamba (espn), Bizzle 2-6-1 Danna (espn)",
    "wk 2: Mamba 7-2-0 Danna (espn), Bizzle 3-6-0 Slav (espn)",
@@ -248,7 +249,7 @@
   ],
   "fixtures": 36,
   "nbaSchedule": {
-   "refreshedFrom": "2026-12-18",
+   "refreshedFrom": "2026-12-19",
    "through": "2027-04-11",
    "changedNext3Weeks": []
   },
