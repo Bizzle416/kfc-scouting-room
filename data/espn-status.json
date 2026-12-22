@@ -1,6 +1,6 @@
 {
  "ok": true,
- "at": "2026-12-21T16:52:15.062Z",
+ "at": "2026-12-22T05:30:22.631Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
@@ -13,13 +13,13 @@
  "checks": {
   "teamNames": {
    "Mamba": "Mornington Chiefs",
-   "Danna": "Nilumbik Nets",
+   "Danna": "Nilumbik Muppets",
    "Bizzle": "Bizzle Analytics",
    "Slav": "Klaw Patrol"
   },
   "espnTeams": [
    "1:Mornington Chiefs",
-   "2:Nilumbik Nets",
+   "2:Nilumbik Muppets",
    "3:Bizzle Analytics",
    "4:Klaw Patrol"
   ],
@@ -40,7 +40,7 @@
   "poolStats": 395,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 117,
+   "flagged": 121,
    "sample": [
     [
      "scottie barnes",
@@ -48,6 +48,10 @@
     ],
     [
      "caleb wilson",
+     "OUT"
+    ],
+    [
+     "darius garland",
      "OUT"
     ],
     [
@@ -60,7 +64,7 @@
     ],
     [
      "kyrie irving",
-     "DAY_TO_DAY"
+     "OUT"
     ],
     [
      "ty jerome",
@@ -68,7 +72,7 @@
     ],
     [
      "tyler herro",
-     "DAY_TO_DAY"
+     "OUT"
     ],
     [
      "jalen johnson",
@@ -83,10 +87,6 @@
      "OUT"
     ],
     [
-     "cameron boozer",
-     "OUT"
-    ],
-    [
      "paolo banchero",
      "OUT"
     ]
@@ -94,9 +94,13 @@
   },
   "trades": 9,
   "rosterChanges": {
-   "added": [],
+   "added": [
+    "Bizzle: Brandin Podziemski ($5 FA)"
+   ],
    "moved": [],
-   "dropped": []
+   "dropped": [
+    "Bizzle: Christian Braun ($5 dead)"
+   ]
   },
   "espnPlayers": 481,
   "liveWeek": {
@@ -244,8 +248,8 @@
    "changedNext3Weeks": []
   },
   "pro": {
-   "players": 631,
-   "freeAgentsWithTeam": 545
+   "players": 632,
+   "freeAgentsWithTeam": 546
   },
   "pairs": [
    [
