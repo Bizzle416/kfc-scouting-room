@@ -1,6 +1,6 @@
 {
  "ok": true,
- "at": "2026-12-22T05:30:22.631Z",
+ "at": "2026-12-22T05:32:35.880Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
@@ -94,13 +94,9 @@
   },
   "trades": 9,
   "rosterChanges": {
-   "added": [
-    "Bizzle: Brandin Podziemski ($5 FA)"
-   ],
+   "added": [],
    "moved": [],
-   "dropped": [
-    "Bizzle: Christian Braun ($5 dead)"
-   ]
+   "dropped": []
   },
   "espnPlayers": 481,
   "liveWeek": {
