@@ -1,11 +1,11 @@
 {
  "ok": true,
- "at": "2026-12-23T06:17:11.532Z",
+ "at": "2026-12-23T14:53:42.168Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
   "league read",
-  "rosters read for scoring period 65",
+  "rosters read for scoring period 66",
   "daily lineups read: 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18, 2026-12-19, 2026-12-20, 2026-12-21, 2026-12-22",
   "league.json written"
  ],
@@ -24,8 +24,8 @@
    "4:Klaw Patrol"
   ],
   "period": {
-   "currentScoringPeriod": 64,
-   "latestScoringPeriod": 64,
+   "currentScoringPeriod": 65,
+   "latestScoringPeriod": 65,
    "currentMatchupPeriod": 10,
    "mp1": [
     1,
@@ -35,7 +35,7 @@
     5,
     6
    ],
-   "today": "2026-12-22"
+   "today": "2026-12-23"
   },
   "poolStats": 396,
   "injuries": {
@@ -94,9 +94,7 @@
   },
   "trades": 9,
   "rosterChanges": {
-   "added": [
-    "Danna: Jared McCain ($5 FA)"
-   ],
+   "added": [],
    "moved": [],
    "dropped": []
   },
@@ -107,8 +105,9 @@
   },
   "finalBy": {
    "2026-12-21": "clock",
-   "2026-12-22": "scoreboard",
+   "2026-12-22": "clock",
    "2026-12-23": "not yet",
+   "2026-12-24": "not yet",
    "2026-12-14": "clock",
    "2026-12-15": "clock",
    "2026-12-16": "clock",
@@ -126,7 +125,7 @@
    "siteRegularSeason": 18
   },
   "weekBoundaries": {
-   "today": "2026-12-22",
+   "today": "2026-12-23",
    "espnMatchupPeriod": 10,
    "siteWeek": 10
   },
@@ -141,7 +140,7 @@
     "ast": 73,
     "stl": 13,
     "blk": 14,
-    "to": 45,
+    "to": 46,
     "pts": 297
    },
    "Danna": {
@@ -186,52 +185,52 @@
   },
   "espnScoreboard": {
    "Mamba": {
-    "fgp": 0.47058824,
-    "ftp": 0.60526316,
-    "tpm": 21,
-    "reb": 58,
-    "ast": 51,
-    "stl": 8,
-    "blk": 2,
-    "to": 18,
-    "pts": 188
+    "fgp": 0.47337278,
+    "ftp": 0.65116279,
+    "tpm": 23,
+    "reb": 63,
+    "ast": 54,
+    "stl": 9,
+    "blk": 3,
+    "to": 23,
+    "pts": 211
    },
    "Slav": {
-    "fgp": 0.4875,
-    "ftp": 0.86666667,
-    "tpm": 14,
-    "reb": 34,
-    "ast": 20,
-    "stl": 5,
-    "blk": 5,
-    "to": 11,
-    "pts": 118
+    "fgp": 0.48958333,
+    "ftp": 0.84615385,
+    "tpm": 15,
+    "reb": 43,
+    "ast": 44,
+    "stl": 8,
+    "blk": 6,
+    "to": 15,
+    "pts": 142
    },
    "Danna": {
-    "fgp": 0.47222222,
-    "ftp": 0.64444444,
-    "tpm": 17,
-    "reb": 54,
-    "ast": 46,
-    "stl": 6,
-    "blk": 8,
-    "to": 22,
-    "pts": 182
+    "fgp": 0.41935484,
+    "ftp": 0.74193548,
+    "tpm": 22,
+    "reb": 69,
+    "ast": 61,
+    "stl": 11,
+    "blk": 11,
+    "to": 31,
+    "pts": 250
    },
    "Bizzle": {
-    "fgp": 0.3986014,
-    "ftp": 0.8627451,
-    "tpm": 15,
-    "reb": 70,
-    "ast": 42,
-    "stl": 9,
-    "blk": 4,
-    "to": 30,
-    "pts": 173
+    "fgp": 0.47906977,
+    "ftp": 0.82666667,
+    "tpm": 29,
+    "reb": 116,
+    "ast": 73,
+    "stl": 13,
+    "blk": 14,
+    "to": 46,
+    "pts": 297
    }
   },
   "scoreboardCompared": true,
-  "scoreboardLagging": true,
+  "scoreboardLagging": false,
   "results": [
    "wk 1: Slav 7-2-0 Mamba (espn), Bizzle 2-6-1 Danna (espn)",
    "wk 2: Mamba 7-2-0 Danna (espn), Bizzle 3-6-0 Slav (espn)",
@@ -245,13 +244,13 @@
   ],
   "fixtures": 36,
   "nbaSchedule": {
-   "refreshedFrom": "2026-12-22",
+   "refreshedFrom": "2026-12-23",
    "through": "2027-04-11",
    "changedNext3Weeks": []
   },
   "pro": {
-   "players": 633,
-   "freeAgentsWithTeam": 546
+   "players": 634,
+   "freeAgentsWithTeam": 547
   },
   "pairs": [
    [
