@@ -1,12 +1,12 @@
 {
  "ok": true,
- "at": "2026-12-24T14:51:22.213Z",
+ "at": "2026-12-25T14:47:01.679Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
   "league read",
-  "rosters read for scoring period 67",
-  "daily lineups read: 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18, 2026-12-19, 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23",
+  "rosters read for scoring period 68",
+  "daily lineups read: 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18, 2026-12-19, 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23, 2026-12-24",
   "league.json written"
  ],
  "warnings": [],
@@ -24,8 +24,8 @@
    "4:Klaw Patrol"
   ],
   "period": {
-   "currentScoringPeriod": 66,
-   "latestScoringPeriod": 66,
+   "currentScoringPeriod": 67,
+   "latestScoringPeriod": 67,
    "currentMatchupPeriod": 10,
    "mp1": [
     1,
@@ -35,16 +35,16 @@
     5,
     6
    ],
-   "today": "2026-12-24"
+   "today": "2026-12-25"
   },
   "poolStats": 397,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 116,
+   "flagged": 123,
    "sample": [
     [
      "luka doncic",
-     "DAY_TO_DAY"
+     "OUT"
     ],
     [
      "scottie barnes",
@@ -55,12 +55,16 @@
      "OUT"
     ],
     [
+     "darius garland",
+     "DAY_TO_DAY"
+    ],
+    [
      "joel embiid",
      "OUT"
     ],
     [
      "lebron james",
-     "OUT"
+     "DAY_TO_DAY"
     ],
     [
      "cade cunningham",
@@ -85,10 +89,6 @@
     [
      "anthony edwards",
      "OUT"
-    ],
-    [
-     "darryn peterson",
-     "OUT"
     ]
    ]
   },
@@ -107,8 +107,9 @@
    "2026-12-21": "clock",
    "2026-12-22": "clock",
    "2026-12-23": "clock",
-   "2026-12-24": "not yet",
+   "2026-12-24": "clock",
    "2026-12-25": "not yet",
+   "2026-12-26": "not yet",
    "2026-12-14": "clock",
    "2026-12-15": "clock",
    "2026-12-16": "clock",
@@ -120,14 +121,15 @@
   "finalDays": [
    "2026-12-21",
    "2026-12-22",
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ],
   "matchupPeriods": {
    "espn": 18,
    "siteRegularSeason": 18
   },
   "weekBoundaries": {
-   "today": "2026-12-24",
+   "today": "2026-12-25",
    "espnMatchupPeriod": 10,
    "siteWeek": 10
   },
@@ -246,13 +248,13 @@
   ],
   "fixtures": 36,
   "nbaSchedule": {
-   "refreshedFrom": "2026-12-24",
+   "refreshedFrom": "2026-12-25",
    "through": "2027-04-11",
    "changedNext3Weeks": []
   },
   "pro": {
-   "players": 633,
-   "freeAgentsWithTeam": 546
+   "players": 634,
+   "freeAgentsWithTeam": 547
   },
   "pairs": [
    [
@@ -264,6 +266,6 @@
     "Bizzle"
    ]
   ],
-  "from": "2026-12-24"
+  "from": "2026-12-25"
  }
 }
