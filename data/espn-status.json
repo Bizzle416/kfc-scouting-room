@@ -1,6 +1,6 @@
 {
  "ok": true,
- "at": "2026-12-26T06:22:33.016Z",
+ "at": "2026-12-26T06:28:07.986Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
@@ -95,10 +95,7 @@
   "trades": 10,
   "rosterChanges": {
    "added": [],
-   "moved": [
-    "Darryn Peterson: Bizzle → Danna ($22)",
-    "Davion Mitchell: Danna → Bizzle ($5)"
-   ],
+   "moved": [],
    "dropped": []
   },
   "espnPlayers": 486,
