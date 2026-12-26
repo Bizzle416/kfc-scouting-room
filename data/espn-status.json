@@ -1,12 +1,12 @@
 {
  "ok": true,
- "at": "2026-12-25T14:47:01.679Z",
+ "at": "2026-12-26T06:22:33.016Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
   "league read",
   "rosters read for scoring period 68",
-  "daily lineups read: 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18, 2026-12-19, 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23, 2026-12-24",
+  "daily lineups read: 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18, 2026-12-19, 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23, 2026-12-24, 2026-12-25",
   "league.json written"
  ],
  "warnings": [],
@@ -37,10 +37,10 @@
    ],
    "today": "2026-12-25"
   },
-  "poolStats": 397,
+  "poolStats": 399,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 123,
+   "flagged": 119,
    "sample": [
     [
      "luka doncic",
@@ -56,6 +56,10 @@
     ],
     [
      "darius garland",
+     "OUT"
+    ],
+    [
+     "lauri markkanen",
      "DAY_TO_DAY"
     ],
     [
@@ -63,12 +67,12 @@
      "OUT"
     ],
     [
-     "lebron james",
-     "DAY_TO_DAY"
-    ],
-    [
      "cade cunningham",
      "OUT"
+    ],
+    [
+     "kyshawn george",
+     "DAY_TO_DAY"
     ],
     [
      "kyrie irving",
@@ -83,22 +87,21 @@
      "OUT"
     ],
     [
-     "jalen johnson",
-     "OUT"
-    ],
-    [
-     "anthony edwards",
-     "OUT"
+     "jusuf nurkic",
+     "DAY_TO_DAY"
     ]
    ]
   },
-  "trades": 9,
+  "trades": 10,
   "rosterChanges": {
    "added": [],
-   "moved": [],
+   "moved": [
+    "Darryn Peterson: Bizzle → Danna ($22)",
+    "Davion Mitchell: Danna → Bizzle ($5)"
+   ],
    "dropped": []
   },
-  "espnPlayers": 484,
+  "espnPlayers": 486,
   "liveWeek": {
    "espn": 10,
    "site": 10
@@ -108,7 +111,7 @@
    "2026-12-22": "clock",
    "2026-12-23": "clock",
    "2026-12-24": "clock",
-   "2026-12-25": "not yet",
+   "2026-12-25": "scoreboard",
    "2026-12-26": "not yet",
    "2026-12-14": "clock",
    "2026-12-15": "clock",
@@ -122,7 +125,8 @@
    "2026-12-21",
    "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "matchupPeriods": {
    "espn": 18,
@@ -135,56 +139,56 @@
   },
   "liveTotals": {
    "Bizzle": {
-    "fgm": 172,
-    "fga": 379,
-    "ftm": 115,
-    "fta": 143,
-    "tpm": 44,
-    "reb": 177,
-    "ast": 110,
-    "stl": 16,
-    "blk": 19,
-    "to": 71,
-    "pts": 503
+    "fgm": 228,
+    "fga": 500,
+    "ftm": 137,
+    "fta": 175,
+    "tpm": 56,
+    "reb": 238,
+    "ast": 148,
+    "stl": 27,
+    "blk": 28,
+    "to": 89,
+    "pts": 649
    },
    "Danna": {
-    "fgm": 159,
-    "fga": 362,
-    "ftm": 82,
-    "fta": 107,
-    "tpm": 46,
-    "reb": 134,
-    "ast": 125,
-    "stl": 19,
-    "blk": 18,
-    "to": 59,
-    "pts": 446
+    "fgm": 219,
+    "fga": 490,
+    "ftm": 112,
+    "fta": 143,
+    "tpm": 65,
+    "reb": 172,
+    "ast": 158,
+    "stl": 29,
+    "blk": 23,
+    "to": 75,
+    "pts": 615
    },
    "Mamba": {
-    "fgm": 144,
-    "fga": 305,
-    "ftm": 64,
-    "fta": 94,
-    "tpm": 44,
-    "reb": 114,
-    "ast": 110,
-    "stl": 23,
-    "blk": 7,
-    "to": 50,
-    "pts": 396
+    "fgm": 166,
+    "fga": 360,
+    "ftm": 81,
+    "fta": 118,
+    "tpm": 49,
+    "reb": 153,
+    "ast": 141,
+    "stl": 31,
+    "blk": 9,
+    "to": 69,
+    "pts": 462
    },
    "Slav": {
-    "fgm": 108,
-    "fga": 227,
-    "ftm": 77,
-    "fta": 92,
-    "tpm": 30,
-    "reb": 120,
-    "ast": 72,
-    "stl": 25,
-    "blk": 12,
-    "to": 41,
-    "pts": 323
+    "fgm": 160,
+    "fga": 334,
+    "ftm": 121,
+    "fta": 143,
+    "tpm": 42,
+    "reb": 164,
+    "ast": 87,
+    "stl": 30,
+    "blk": 18,
+    "to": 56,
+    "pts": 483
    }
   },
   "espnScoreboard": {
@@ -234,7 +238,7 @@
    }
   },
   "scoreboardCompared": true,
-  "scoreboardLagging": false,
+  "scoreboardLagging": true,
   "results": [
    "wk 1: Slav 7-2-0 Mamba (espn), Bizzle 2-6-1 Danna (espn)",
    "wk 2: Mamba 7-2-0 Danna (espn), Bizzle 3-6-0 Slav (espn)",
@@ -253,8 +257,8 @@
    "changedNext3Weeks": []
   },
   "pro": {
-   "players": 634,
-   "freeAgentsWithTeam": 547
+   "players": 633,
+   "freeAgentsWithTeam": 546
   },
   "pairs": [
    [
@@ -266,6 +270,6 @@
     "Bizzle"
    ]
   ],
-  "from": "2026-12-25"
+  "from": "2026-12-26"
  }
 }
