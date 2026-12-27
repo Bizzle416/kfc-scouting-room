@@ -1,6 +1,6 @@
 {
  "ok": true,
- "at": "2026-12-27T05:55:06.286Z",
+ "at": "2026-12-27T06:00:36.908Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
@@ -94,9 +94,7 @@
   },
   "trades": 10,
   "rosterChanges": {
-   "added": [
-    "Mamba: Collin Murray-Boyles ($5 FA)"
-   ],
+   "added": [],
    "moved": [],
    "dropped": []
   },
