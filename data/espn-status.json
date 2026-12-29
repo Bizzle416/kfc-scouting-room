@@ -1,12 +1,12 @@
 {
  "ok": true,
- "at": "2026-12-28T17:49:53.101Z",
+ "at": "2026-12-29T06:22:33.838Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
   "league read",
   "rosters read for scoring period 71",
-  "daily lineups read: 2026-12-21, 2026-12-22, 2026-12-23, 2026-12-24, 2026-12-25, 2026-12-26, 2026-12-27",
+  "daily lineups read: 2026-12-21, 2026-12-22, 2026-12-23, 2026-12-24, 2026-12-25, 2026-12-26, 2026-12-27, 2026-12-28",
   "league.json written"
  ],
  "warnings": [],
@@ -37,10 +37,10 @@
    ],
    "today": "2026-12-28"
   },
-  "poolStats": 400,
+  "poolStats": 399,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 129,
+   "flagged": 122,
    "sample": [
     [
      "luka doncic",
@@ -52,6 +52,10 @@
     ],
     [
      "darius garland",
+     "DAY_TO_DAY"
+    ],
+    [
+     "joel embiid",
      "DAY_TO_DAY"
     ],
     [
@@ -71,14 +75,6 @@
      "OUT"
     ],
     [
-     "shai gilgeous-alexander",
-     "DAY_TO_DAY"
-    ],
-    [
-     "brandon ingram",
-     "DAY_TO_DAY"
-    ],
-    [
      "ty jerome",
      "OUT"
     ],
@@ -89,6 +85,10 @@
     [
      "jusuf nurkic",
      "DAY_TO_DAY"
+    ],
+    [
+     "jalen johnson",
+     "OUT"
     ]
    ]
   },
@@ -98,13 +98,13 @@
    "moved": [],
    "dropped": []
   },
-  "espnPlayers": 488,
+  "espnPlayers": 487,
   "liveWeek": {
    "espn": 11,
    "site": 11
   },
   "finalBy": {
-   "2026-12-28": "not yet",
+   "2026-12-28": "scoreboard",
    "2026-12-29": "not yet",
    "2026-12-21": "clock",
    "2026-12-22": "clock",
@@ -114,7 +114,9 @@
    "2026-12-26": "clock",
    "2026-12-27": "clock"
   },
-  "finalDays": [],
+  "finalDays": [
+   "2026-12-28"
+  ],
   "matchupPeriods": {
    "espn": 18,
    "siteRegularSeason": 18
@@ -126,56 +128,56 @@
   },
   "liveTotals": {
    "Bizzle": {
-    "fgm": 0,
-    "fga": 0,
-    "ftm": 0,
-    "fta": 0,
-    "tpm": 0,
-    "reb": 0,
-    "ast": 0,
-    "stl": 0,
+    "fgm": 40,
+    "fga": 75,
+    "ftm": 11,
+    "fta": 14,
+    "tpm": 13,
+    "reb": 9,
+    "ast": 18,
+    "stl": 2,
     "blk": 0,
-    "to": 0,
-    "pts": 0
+    "to": 11,
+    "pts": 104
    },
    "Danna": {
-    "fgm": 0,
-    "fga": 0,
-    "ftm": 0,
-    "fta": 0,
-    "tpm": 0,
-    "reb": 0,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0,
-    "to": 0,
-    "pts": 0
+    "fgm": 29,
+    "fga": 74,
+    "ftm": 13,
+    "fta": 19,
+    "tpm": 5,
+    "reb": 15,
+    "ast": 25,
+    "stl": 6,
+    "blk": 3,
+    "to": 17,
+    "pts": 76
    },
    "Mamba": {
-    "fgm": 0,
-    "fga": 0,
-    "ftm": 0,
-    "fta": 0,
-    "tpm": 0,
-    "reb": 0,
-    "ast": 0,
-    "stl": 0,
-    "blk": 0,
-    "to": 0,
-    "pts": 0
+    "fgm": 48,
+    "fga": 97,
+    "ftm": 22,
+    "fta": 29,
+    "tpm": 16,
+    "reb": 43,
+    "ast": 25,
+    "stl": 14,
+    "blk": 2,
+    "to": 13,
+    "pts": 134
    },
    "Slav": {
-    "fgm": 0,
-    "fga": 0,
-    "ftm": 0,
-    "fta": 0,
-    "tpm": 0,
-    "reb": 0,
-    "ast": 0,
-    "stl": 0,
+    "fgm": 15,
+    "fga": 35,
+    "ftm": 14,
+    "fta": 16,
+    "tpm": 4,
+    "reb": 9,
+    "ast": 14,
+    "stl": 2,
     "blk": 0,
-    "to": 0,
-    "pts": 0
+    "to": 6,
+    "pts": 48
    }
   },
   "espnScoreboard": {
@@ -224,7 +226,7 @@
     "pts": 0
    }
   },
-  "scoreboardCompared": false,
+  "scoreboardCompared": true,
   "scoreboardLagging": false,
   "results": [
    "wk 1: Slav 7-2-0 Mamba (espn), Bizzle 2-6-1 Danna (espn)",
@@ -245,8 +247,8 @@
    "changedNext3Weeks": []
   },
   "pro": {
-   "players": 633,
-   "freeAgentsWithTeam": 545
+   "players": 631,
+   "freeAgentsWithTeam": 543
   },
   "pairs": [
    [
@@ -258,6 +260,6 @@
     "Bizzle"
    ]
   ],
-  "from": "2026-12-28"
+  "from": "2026-12-29"
  }
 }
