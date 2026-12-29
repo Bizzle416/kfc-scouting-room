@@ -1,6 +1,6 @@
 {
  "ok": true,
- "at": "2026-12-29T15:47:16.456Z",
+ "at": "2026-12-29T22:50:38.672Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
@@ -40,7 +40,7 @@
   "poolStats": 401,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 122,
+   "flagged": 121,
    "sample": [
     [
      "luka doncic",
@@ -52,7 +52,7 @@
     ],
     [
      "darius garland",
-     "DAY_TO_DAY"
+     "OUT"
     ],
     [
      "joel embiid",
@@ -75,6 +75,10 @@
      "OUT"
     ],
     [
+     "jaylen brown",
+     "OUT"
+    ],
+    [
      "ty jerome",
      "OUT"
     ],
@@ -85,10 +89,6 @@
     [
      "jusuf nurkic",
      "DAY_TO_DAY"
-    ],
-    [
-     "jalen johnson",
-     "OUT"
     ]
    ]
   },
@@ -248,8 +248,8 @@
    "changedNext3Weeks": []
   },
   "pro": {
-   "players": 634,
-   "freeAgentsWithTeam": 546
+   "players": 633,
+   "freeAgentsWithTeam": 545
   },
   "pairs": [
    [
