@@ -331,7 +331,7 @@ function applyPro(){const P=state.pro||{};if(!Object.keys(P).length)return;
   REF.players.forEach(p=>{const x=P[norm(p.n)]||P[ALIAS[norm(p.n)]];if(x){p.t=x.t;if(x.p)p.p=x.p}});
   Object.entries(P).forEach(([k,x])=>{if(ref(x.n)||PMAP.has(k))return;const a=(state.espn||{})[k];if(!a||!(a.gp>=3))return;
     const p={n:x.n,t:x.t,p:x.p,espnOnly:true};REF.players.push(p);PMAP.set(k,p)});
-  REPL=null;TGC=null;invalidate();}
+  REPL=null;TGC=null;NEXTDAY=null;invalidate();}
 // Free agents without a preseason projection count once they have 10+ games of real stats.
 // Minutes and three-point shooting from ESPN. 3P% at 40%+ on 3+ attempts a game is flagged: well above the ~36% norm, likely to cool.
 const shotLine=n=>{const a=(state.espn||{})[norm(n)];if(!a)return null;const p3=a.tpa>0?a.tpm/a.tpa:null;return {min:a.min,tpa:a.tpa,p3,hot:p3!=null&&p3>=.40&&a.tpa>=3}};
@@ -385,11 +385,20 @@ function eligible(pos){const s=new Set(["UTIL"]);String(pos||"").toUpperCase().s
 const AVAIL_PRIOR=.85,AVAIL_K=20;let TGC=null;
 function teamGamesSoFar(t){if(!t)return 0;if(!TGC){TGC={};const last=Object.keys(state.days||{}).sort().pop()||"";
   Object.entries(state.sched||{}).forEach(([d,ts])=>{if(d<=last)ts.forEach(x=>TGC[x]=(TGC[x]||0)+1)})}return TGC[t]||0}
-function availOf(e,n){if(!state.matchup.avail||!e)return 1;
+// Season games-played rates punish players who missed games to an injury that has since healed (Markkanen, JJJ,
+// Caleb Wilson), so the injury report now overrides the season rate: a healthy player is expected to play at least
+// HEALTHY_FLOOR of his games, and the next game day uses the report as-is (healthy = plays, day-to-day = coin flip).
+const HEALTHY_FLOOR=.92,DTD_NEXT=.6;let NEXTDAY=null;
+function nextOpenDay(){if(NEXTDAY===null){const last=Object.keys(state.days||{}).sort().pop()||"";NEXTDAY=Object.keys(state.sched||{}).sort().find(x=>x>last)||""}return NEXTDAY}
+function availOf(e,n,d){if(!state.matchup.avail||!e)return 1;
   const r=n?ref(n):null,pj=r&&r.pj,prior=pj&&pj.gp?Math.min(1,pj.gp/82):AVAIL_PRIOR;
   const a=n?(state.espn||{})[norm(n)]:null,tg=n?teamGamesSoFar(nbaTeam(n)):0;
-  if(!a||!a.gp||!tg)return prior;
-  const w=tg/(tg+AVAIL_K);return Math.min(1,w*Math.min(1,a.gp/tg)+(1-w)*prior)}
+  let base=prior;if(a&&a.gp&&tg){const w=tg/(tg+AVAIL_K);base=Math.min(1,w*Math.min(1,a.gp/tg)+(1-w)*prior)}
+  if(!n)return base;
+  const inj=injOf(n),next=!!d&&d===nextOpenDay();
+  if(inj==="OUT"||inj==="INJURY_RESERVE"||inj==="SUSPENSION")return next?0:Math.min(base,.5);
+  if(inj==="DAY_TO_DAY")return next?DTD_NEXT:Math.min(.85,Math.max(base,.75));
+  return next?1:Math.max(base,HEALTHY_FLOOR)}
 function rostered(){const m=new Map();TEAMS.forEach(t=>(state.teams[t]||[]).forEach(p=>m.set(norm(p.n),t)));return m}
 
 /* ---------- storage ---------- */
@@ -453,7 +462,7 @@ function planRoster(roster,W,from,valFn){
       raw+=cands.length;
       const {started,slotOf}=assignDay(cands);
       const row={d,on:[],off:[]};
-      cands.forEach((x,i)=>{if(started.has(i)){x.used++;games.set(x.tp,(games.get(x.tp)||0)+availOf(x.e,x.tp.n));row.on.push([x.tp.n,slotOf[i]])}else{benched++;row.off.push(x.tp.n)}});
+      cands.forEach((x,i)=>{if(started.has(i)){x.used++;games.set(x.tp,(games.get(x.tp)||0)+availOf(x.e,x.tp.n,d));row.on.push([x.tp.n,slotOf[i]])}else{benched++;row.off.push(x.tp.n)}});
       days.push(row);
     });
     return {games,days,benched,raw,daily:true};
@@ -501,7 +510,7 @@ function benchAudit(home,away,W,from){
     row.off.forEach(xn=>{const xt=byName.get(xn),xe=eff(xt);let best=null;
       on.forEach(sn=>{const lineup=on.filter(n=>n!==sn).concat(xn).map(n=>({elig:eligible(posOf(n))}));
         if(assignDay(lineup).started.size<lineup.length)return;
-        const st=byName.get(sn),g=new Map(pZ.games);g.set(st,(g.get(st)||0)-availOf(eff(st),st.n));g.set(xt,(g.get(xt)||0)+availOf(xe,xn));
+        const st=byName.get(sn),g=new Map(pZ.games);g.set(st,(g.get(st)||0)-availOf(eff(st),st.n,row.d));g.set(xt,(g.get(xt)||0)+availOf(xe,xn,row.d));
         const d=catOdds(distFrom({games:g}),dB,cA,cB).exp-oZ.exp;if(!best||d>best.d)best={out:sn,d}});
       swaps.push({d:row.d,n:xn,best})})});
   const diff=(a,b)=>{const out=[];a.days.forEach((r,i)=>{const A=new Set(r.on.map(x=>x[0])),B=new Set((b.days[i]||{on:[]}).on.map(x=>x[0]));
@@ -982,7 +991,7 @@ function gwActual(t,d){const o=zeroLine();let g=0,bench=0;dayRows(d,t).forEach(r
 function gwSum(lines){const o=zeroLine();o.g=0;o.bench=0;lines.forEach(l=>{RAW.forEach(k=>o[k]+=l[k]||0);o.g+=l.g||0;o.bench+=l.bench||0});return o}
 // Expected line for one planned day: every starter's per-game line, discounted by availability.
 function gwPlanDay(row,t){const o=zeroLine();o.g=0;o.bench=row.off.length;const ros=state.teams[t]||[];
-  row.on.forEach(([n])=>{const e=eff(ros.find(p=>p.n===n)||{n});if(!e)return;const a=availOf(e,n);o.g+=a;RAW.forEach(k=>o[k]+=a*(e[k]||0))});return o}
+  row.on.forEach(([n])=>{const e=eff(ros.find(p=>p.n===n)||{n});if(!e)return;const a=availOf(e,n,row.d);o.g+=a;RAW.forEach(k=>o[k]+=a*(e[k]||0))});return o}
 function gwModel(a,b,wk){
   const W=REF.weeks[wk-1];if(!W)return null;const ds=weekDates(W),days=state.days||{};
   const live=wk===+state.logWeek;
