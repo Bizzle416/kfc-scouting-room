@@ -1,6 +1,6 @@
 {
  "ok": true,
- "at": "2026-12-30T15:11:22.409Z",
+ "at": "2026-12-30T22:37:13.878Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
@@ -40,7 +40,7 @@
   "poolStats": 397,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 113,
+   "flagged": 127,
    "sample": [
     [
      "scottie barnes",
@@ -51,20 +51,24 @@
      "OUT"
     ],
     [
+     "joel embiid",
+     "OUT"
+    ],
+    [
+     "lebron james",
+     "OUT"
+    ],
+    [
      "cade cunningham",
      "OUT"
     ],
     [
      "kyshawn george",
-     "DAY_TO_DAY"
+     "OUT"
     ],
     [
      "kyrie irving",
      "OUT"
-    ],
-    [
-     "jaylen brown",
-     "DAY_TO_DAY"
     ],
     [
      "ty jerome",
@@ -83,12 +87,8 @@
      "OUT"
     ],
     [
-     "anthony edwards",
-     "OUT"
-    ],
-    [
-     "paolo banchero",
-     "OUT"
+     "cooper flagg",
+     "DAY_TO_DAY"
     ]
    ]
   },
@@ -250,8 +250,8 @@
    "changedNext3Weeks": []
   },
   "pro": {
-   "players": 632,
-   "freeAgentsWithTeam": 544
+   "players": 631,
+   "freeAgentsWithTeam": 543
   },
   "pairs": [
    [
