@@ -1,6 +1,6 @@
 {
  "ok": true,
- "at": "2026-12-31T15:17:38.954Z",
+ "at": "2026-12-31T23:34:28.262Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
@@ -37,26 +37,14 @@
    ],
    "today": "2026-12-31"
   },
-  "poolStats": 399,
+  "poolStats": 400,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 126,
+   "flagged": 130,
    "sample": [
     [
      "scottie barnes",
      "OUT"
-    ],
-    [
-     "darius garland",
-     "OUT"
-    ],
-    [
-     "joel embiid",
-     "DAY_TO_DAY"
-    ],
-    [
-     "lebron james",
-     "DAY_TO_DAY"
     ],
     [
      "cade cunningham",
@@ -69,6 +57,10 @@
     [
      "kyrie irving",
      "OUT"
+    ],
+    [
+     "alexandre sarr",
+     "DAY_TO_DAY"
     ],
     [
      "ty jerome",
@@ -89,6 +81,14 @@
     [
      "cooper flagg",
      "DAY_TO_DAY"
+    ],
+    [
+     "anthony edwards",
+     "OUT"
+    ],
+    [
+     "paolo banchero",
+     "OUT"
     ]
    ]
   },
@@ -96,7 +96,9 @@
   "rosterChanges": {
    "added": [],
    "moved": [],
-   "dropped": []
+   "dropped": [
+    "Bizzle: Brandin Podziemski ($5 dead)"
+   ]
   },
   "espnPlayers": 487,
   "liveWeek": {
@@ -252,7 +254,7 @@
    "changedNext3Weeks": []
   },
   "pro": {
-   "players": 632,
+   "players": 631,
    "freeAgentsWithTeam": 544
   },
   "pairs": [
