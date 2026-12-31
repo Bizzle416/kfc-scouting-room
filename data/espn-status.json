@@ -1,6 +1,6 @@
 {
  "ok": true,
- "at": "2026-12-31T08:02:37.425Z",
+ "at": "2026-12-31T08:57:08.429Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
@@ -37,7 +37,7 @@
    ],
    "today": "2026-12-31"
   },
-  "poolStats": 399,
+  "poolStats": 400,
   "injuries": {
    "poolPlayers": 750,
    "flagged": 124,
@@ -94,11 +94,17 @@
   },
   "trades": 11,
   "rosterChanges": {
-   "added": [],
+   "added": [
+    "Mamba: Alex Sarr ($5 FA)",
+    "Bizzle: Miles Bridges ($5 FA)"
+   ],
    "moved": [],
-   "dropped": []
+   "dropped": [
+    "Bizzle: Michael Porter Jr. ($5 dead)",
+    "Mamba: Dejounte Murray ($5 dead)"
+   ]
   },
-  "espnPlayers": 487,
+  "espnPlayers": 488,
   "liveWeek": {
    "espn": 11,
    "site": 11
@@ -252,8 +258,8 @@
    "changedNext3Weeks": []
   },
   "pro": {
-   "players": 632,
-   "freeAgentsWithTeam": 544
+   "players": 633,
+   "freeAgentsWithTeam": 545
   },
   "pairs": [
    [
