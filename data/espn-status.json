@@ -1,6 +1,6 @@
 {
  "ok": true,
- "at": "2026-12-31T08:57:08.429Z",
+ "at": "2026-12-31T15:17:38.954Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
@@ -37,10 +37,10 @@
    ],
    "today": "2026-12-31"
   },
-  "poolStats": 400,
+  "poolStats": 399,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 124,
+   "flagged": 126,
    "sample": [
     [
      "scottie barnes",
@@ -94,17 +94,11 @@
   },
   "trades": 11,
   "rosterChanges": {
-   "added": [
-    "Mamba: Alex Sarr ($5 FA)",
-    "Bizzle: Miles Bridges ($5 FA)"
-   ],
+   "added": [],
    "moved": [],
-   "dropped": [
-    "Bizzle: Michael Porter Jr. ($5 dead)",
-    "Mamba: Dejounte Murray ($5 dead)"
-   ]
+   "dropped": []
   },
-  "espnPlayers": 488,
+  "espnPlayers": 487,
   "liveWeek": {
    "espn": 11,
    "site": 11
@@ -237,7 +231,7 @@
     "pts": 474
    }
   },
-  "scoreboardCompared": true,
+  "scoreboardCompared": false,
   "scoreboardLagging": false,
   "results": [
    "wk 1: Slav 7-2-0 Mamba (espn), Bizzle 2-6-1 Danna (espn)",
@@ -258,8 +252,8 @@
    "changedNext3Weeks": []
   },
   "pro": {
-   "players": 633,
-   "freeAgentsWithTeam": 545
+   "players": 632,
+   "freeAgentsWithTeam": 544
   },
   "pairs": [
    [
