@@ -1,12 +1,12 @@
 {
  "ok": true,
- "at": "2027-01-01T15:49:31.928Z",
+ "at": "2027-01-02T05:13:03.972Z",
  "league": "1143837492",
  "season": 2027,
  "steps": [
   "league read",
   "rosters read for scoring period 75",
-  "daily lineups read: 2026-12-21, 2026-12-22, 2026-12-23, 2026-12-24, 2026-12-25, 2026-12-26, 2026-12-27, 2026-12-28, 2026-12-29, 2026-12-30, 2026-12-31",
+  "daily lineups read: 2026-12-21, 2026-12-22, 2026-12-23, 2026-12-24, 2026-12-25, 2026-12-26, 2026-12-27, 2026-12-28, 2026-12-29, 2026-12-30, 2026-12-31, 2027-01-01",
   "league.json written"
  ],
  "warnings": [],
@@ -40,10 +40,14 @@
   "poolStats": 402,
   "injuries": {
    "poolPlayers": 750,
-   "flagged": 133,
+   "flagged": 140,
    "sample": [
     [
      "scottie barnes",
+     "OUT"
+    ],
+    [
+     "darius garland",
      "OUT"
     ],
     [
@@ -55,12 +59,12 @@
      "OUT"
     ],
     [
-     "kyrie irving",
-     "OUT"
+     "paul george",
+     "DAY_TO_DAY"
     ],
     [
-     "alexandre sarr",
-     "DAY_TO_DAY"
+     "kyrie irving",
+     "OUT"
     ],
     [
      "ty jerome",
@@ -75,19 +79,15 @@
      "OUT"
     ],
     [
+     "josh giddey",
+     "DAY_TO_DAY"
+    ],
+    [
      "darryn peterson",
      "OUT"
     ],
     [
-     "cooper flagg",
-     "DAY_TO_DAY"
-    ],
-    [
-     "anthony edwards",
-     "OUT"
-    ],
-    [
-     "jayson tatum",
+     "stephon castle",
      "DAY_TO_DAY"
     ]
    ]
@@ -95,10 +95,7 @@
   "trades": 12,
   "rosterChanges": {
    "added": [],
-   "moved": [
-    "Keyonte George: Danna → Mamba ($15)",
-    "Evan Mobley: Mamba → Danna ($41)"
-   ],
+   "moved": [],
    "dropped": []
   },
   "espnPlayers": 489,
@@ -111,7 +108,7 @@
    "2026-12-29": "clock",
    "2026-12-30": "clock",
    "2026-12-31": "clock",
-   "2027-01-01": "not yet",
+   "2027-01-01": "scoreboard",
    "2027-01-02": "not yet",
    "2026-12-21": "clock",
    "2026-12-22": "clock",
@@ -125,7 +122,8 @@
    "2026-12-28",
    "2026-12-29",
    "2026-12-30",
-   "2026-12-31"
+   "2026-12-31",
+   "2027-01-01"
   ],
   "matchupPeriods": {
    "espn": 18,
@@ -138,56 +136,56 @@
   },
   "liveTotals": {
    "Bizzle": {
-    "fgm": 204,
-    "fga": 420,
-    "ftm": 129,
-    "fta": 155,
-    "tpm": 59,
-    "reb": 157,
-    "ast": 152,
-    "stl": 23,
-    "blk": 20,
-    "to": 64,
-    "pts": 596
+    "fgm": 232,
+    "fga": 473,
+    "ftm": 151,
+    "fta": 182,
+    "tpm": 64,
+    "reb": 185,
+    "ast": 175,
+    "stl": 26,
+    "blk": 21,
+    "to": 75,
+    "pts": 679
    },
    "Danna": {
-    "fgm": 214,
-    "fga": 483,
-    "ftm": 152,
-    "fta": 199,
-    "tpm": 53,
-    "reb": 157,
-    "ast": 175,
-    "stl": 28,
+    "fgm": 253,
+    "fga": 548,
+    "ftm": 161,
+    "fta": 214,
+    "tpm": 64,
+    "reb": 172,
+    "ast": 184,
+    "stl": 30,
     "blk": 17,
-    "to": 87,
-    "pts": 633
+    "to": 95,
+    "pts": 731
    },
    "Mamba": {
-    "fgm": 205,
-    "fga": 426,
-    "ftm": 107,
-    "fta": 141,
-    "tpm": 61,
-    "reb": 200,
-    "ast": 127,
-    "stl": 37,
-    "blk": 11,
-    "to": 62,
-    "pts": 578
+    "fgm": 260,
+    "fga": 533,
+    "ftm": 142,
+    "fta": 181,
+    "tpm": 74,
+    "reb": 250,
+    "ast": 162,
+    "stl": 52,
+    "blk": 14,
+    "to": 77,
+    "pts": 736
    },
    "Slav": {
-    "fgm": 175,
-    "fga": 387,
-    "ftm": 120,
-    "fta": 144,
-    "tpm": 41,
-    "reb": 159,
-    "ast": 119,
-    "stl": 36,
-    "blk": 24,
-    "to": 58,
-    "pts": 511
+    "fgm": 229,
+    "fga": 503,
+    "ftm": 159,
+    "fta": 188,
+    "tpm": 53,
+    "reb": 213,
+    "ast": 158,
+    "stl": 44,
+    "blk": 34,
+    "to": 82,
+    "pts": 670
    }
   },
   "espnScoreboard": {
@@ -236,8 +234,8 @@
     "pts": 596
    }
   },
-  "scoreboardCompared": false,
-  "scoreboardLagging": false,
+  "scoreboardCompared": true,
+  "scoreboardLagging": true,
   "results": [
    "wk 1: Slav 7-2-0 Mamba (espn), Bizzle 2-6-1 Danna (espn)",
    "wk 2: Mamba 7-2-0 Danna (espn), Bizzle 3-6-0 Slav (espn)",
@@ -270,6 +268,6 @@
     "Bizzle"
    ]
   ],
-  "from": "2027-01-01"
+  "from": "2027-01-02"
  }
 }
